@@ -1,0 +1,63 @@
+{
+  "_ayuda": "Mapa. Letras: ver 'leyenda'. Coordenadas en casillas de 16 px.",
+  "nombre": "Casa (Baeza)",
+  "leyenda": {
+    "m": "madera",
+    "P": "pared",
+    "a": "alfombra"
+  },
+  "suelo": [
+    "PPPPPPPPPPPPPP",
+    "PPPPPPPPPPPPPP",
+    "mmmmmmmmmmmmmm",
+    "mmmmmmmmmmmmmm",
+    "mmmmmmmmmmmmmm",
+    "mmmmmaaaammmmm",
+    "mmmmmaaaammmmm",
+    "mmmmmaaaammmmm",
+    "mmmmmmmmmmmmmm",
+    "mmmmmmmmmmmmmm"
+  ],
+  "objetos": [
+    {
+      "tipo": "cama",
+      "x": 1,
+      "y": 4,
+      "dialogo": "cama"
+    },
+    {
+      "tipo": "estanteria",
+      "x": 4,
+      "y": 2,
+      "dialogo": "libros"
+    },
+    {
+      "tipo": "mesa",
+      "x": 10,
+      "y": 5
+    },
+    {
+      "tipo": "planta",
+      "x": 12,
+      "y": 2
+    },
+    {
+      "tipo": "planta",
+      "x": 1,
+      "y": 9
+    }
+  ],
+  "puertas": [
+    {
+      "x": 7,
+      "y": 9,
+      "dibujo": true,
+      "destino": "baeza",
+      "dx": 7,
+      "dy": 9,
+      "mirar": "down",
+      "texto": "Salir"
+    }
+  ],
+  "npcs": []
+}

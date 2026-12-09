@@ -1,0 +1,25 @@
+{
+  "_ayuda": "EDITABLE. 'sprite' es el nombre de un PNG de src/assets. 'velocidad' en píxeles por segundo.",
+  "protagonista": {
+    "nombre": "Ella (EDITABLE)",
+    "sprite": "protagonista",
+    "velocidad": 70,
+    "velocidadCorriendo": 125
+  },
+  "vecina": {
+    "nombre": "Vecina (EDITABLE)",
+    "sprite": "vecina"
+  },
+  "vecino": {
+    "nombre": "Vecino (EDITABLE)",
+    "sprite": "vecino"
+  },
+  "guia": {
+    "nombre": "Guía (EDITABLE)",
+    "sprite": "guia"
+  },
+  "estudiante": {
+    "nombre": "Estudiante (EDITABLE)",
+    "sprite": "estudiante"
+  }
+}

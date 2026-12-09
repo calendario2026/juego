@@ -1,0 +1,182 @@
+{
+  "_ayuda": "EDITABLE. Cada conversación es una lista de líneas. Opcional en una línea: 'opciones': [{'texto':'...','ir':'otra_conversacion'}] y 'evento': 'nombre_a_recordar'. {protagonista} se sustituye por su nombre.",
+  "intro": [
+    {
+      "texto": "(TODO POR PERSONALIZAR) Un nuevo día en Baeza..."
+    },
+    {
+      "texto": "Muévete con AWSD o las flechitas. Mantén Shift para correr.",
+      "textoMovil": "Muévete con el joystick. Toca el botón de la zapatilla para correr, y tócalo otra vez para andar."
+    },
+    {
+      "texto": "Pulsa Intro para hablar, leer carteles, abrir puertas y pasar los diálogos. Escape abre el menú.",
+      "textoMovil": "Pulsa A para hablar, leer carteles, abrir puertas y pasar los diálogos. MENÚ pausa el juego."
+    }
+  ],
+  "libros": [
+    {
+      "nombre": "{protagonista}",
+      "texto": "Mi estantería. (TODO POR PERSONALIZAR: sus libros)"
+    }
+  ],
+  "cama": [
+    {
+      "nombre": "{protagonista}",
+      "texto": "Ahora no es momento de dormir. (EDITABLE)"
+    }
+  ],
+  "fuente": [
+    {
+      "texto": "El agua suena tranquila. (EDITABLE)"
+    }
+  ],
+  "vecina": [
+    {
+      "nombre": "Vecina",
+      "texto": "¡Buenos días, {protagonista}! (EDITABLE)"
+    },
+    {
+      "nombre": "Vecina",
+      "texto": "¿Vas a dar un paseo?",
+      "opciones": [
+        {
+          "texto": "Sí",
+          "ir": "vecina_si"
+        },
+        {
+          "texto": "Todavía no",
+          "ir": "vecina_no"
+        }
+      ]
+    }
+  ],
+  "vecina_si": [
+    {
+      "nombre": "Vecina",
+      "texto": "¡Pásalo muy bien! (EDITABLE)",
+      "evento": "saludo_vecina"
+    }
+  ],
+  "vecina_no": [
+    {
+      "nombre": "Vecina",
+      "texto": "Sin prisa, la plaza no se mueve. (EDITABLE)"
+    }
+  ],
+  "vecino": [
+    {
+      "nombre": "Vecino",
+      "texto": "Dicen que pronto llegará el autobús azul... (TODO POR PERSONALIZAR)"
+    }
+  ],
+  "casa_cerrada": [
+    {
+      "texto": "Está cerrada con llave. (EDITABLE)"
+    }
+  ],
+  "ayuntamiento": [
+    {
+      "texto": "Ayuntamiento de Baeza. Su fachada plateresca, llena de balcones y escudos, fue antes cárcel y casa de justicia."
+    }
+  ],
+  "universidad": [
+    {
+      "texto": "Antigua Universidad de Baeza. Aquí se conserva el aula donde Antonio Machado dio clases."
+    }
+  ],
+  "seminario": [
+    {
+      "texto": "Seminario de San Felipe Neri. En la piedra todavía se ven los vítores pintados en rojo."
+    }
+  ],
+  "jabalquinto": [
+    {
+      "texto": "Palacio de Jabalquinto. Una fachada gótica cubierta de puntas de diamante."
+    }
+  ],
+  "catedral": [
+    {
+      "texto": "Catedral de la Natividad de Nuestra Señora. La piedra dorada brilla con el sol."
+    }
+  ],
+  "santamaria": [
+    {
+      "texto": "Fuente de Santa María, con forma de arco de triunfo."
+    }
+  ],
+  "cartel_santamaria": [
+    {
+      "texto": "Plaza de Santa María."
+    }
+  ],
+  "populo": [
+    {
+      "texto": "Casa del Pópulo, en la plaza del mismo nombre."
+    }
+  ],
+  "puerta_jaen": [
+    {
+      "texto": "Puerta de Jaén y Arco de Villalar, recuerdo de la antigua muralla."
+    }
+  ],
+  "leones": [
+    {
+      "texto": "Fuente de los Leones. Según la tradición, la figura de la columna es Imilce, princesa de Cástulo y esposa de Aníbal."
+    }
+  ],
+  "torre": [
+    {
+      "texto": "Torre de los Aliatares y su reloj, vigilando la plaza."
+    }
+  ],
+  "machado": [
+    {
+      "texto": "Antonio Machado lee sentado en su banco. Dan ganas de hacerle compañía."
+    }
+  ],
+  "mirador": [
+    {
+      "texto": "Paseo de las Murallas. Al otro lado, un mar de olivos."
+    }
+  ],
+  "parada": [
+    {
+      "texto": "Parada del autobús azul. Todavía no puede salir. (La llave llegará en una próxima entrega)"
+    }
+  ],
+  "altar": [
+    {
+      "texto": "La luz de las velas llena la catedral de calma."
+    }
+  ],
+  "guia": [
+    {
+      "nombre": "Guía",
+      "texto": "¡Bienvenida a la Plaza del Pópulo, {protagonista}! Fíjate en los leones de la fuente. (EDITABLE)"
+    }
+  ],
+  "estudiante": [
+    {
+      "nombre": "Estudiante",
+      "texto": "Dicen que si miras bien la piedra del Seminario encuentras nombres pintados. (EDITABLE)"
+    }
+  ],
+  "paseante": [
+    {
+      "nombre": "Vecino",
+      "texto": "Por mucho que pase por delante de la catedral, siempre levanto la vista. (EDITABLE)"
+    }
+  ],
+  "olivos": [
+    {
+      "nombre": "Vecina",
+      "texto": "Desde las murallas los atardeceres son preciosos. (EDITABLE)"
+    }
+  ],
+  "sacristana": [
+    {
+      "nombre": "Guía",
+      "texto": "Habla bajito, que aquí hay eco. (EDITABLE)"
+    }
+  ]
+}
