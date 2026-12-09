@@ -8,4 +8,3 @@
 6. A los 1-2 minutos, la dirección aparece arriba: `https://TU-USUARIO.github.io/mi-rpg/`
 
 Para cambiar textos: edita `public/data/*.json` en GitHub (lápiz) y copia el mismo cambio en `docs/data/*.json`.
-(La carpeta `.github` es opcional: publica automáticamente, pero entonces en el paso 5 elige *GitHub Actions*.)
