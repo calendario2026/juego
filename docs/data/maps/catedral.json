@@ -1,0 +1,104 @@
+{
+  "nombre": "Catedral de Baeza",
+  "leyenda": {
+    "m": "marmol",
+    "M": "muro",
+    "a": "alfombra"
+  },
+  "suelo": [
+    "MMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMM",
+    "MMMMMMMMMMMMMMMMMM",
+    "mmmmmmmmmmmmmmmmmm",
+    "mmmmmmmmaammmmmmmm",
+    "mmmmmmmmaammmmmmmm",
+    "mmmmmmmmaammmmmmmm",
+    "mmmmmmmmaammmmmmmm",
+    "mmmmmmmmaammmmmmmm",
+    "mmmmmmmmaammmmmmmm",
+    "mmmmmmmmaammmmmmmm",
+    "mmmmmmmmaammmmmmmm",
+    "mmmmmmmmaammmmmmmm",
+    "mmmmmmmmaammmmmmmm"
+  ],
+  "objetos": [
+    {
+      "tipo": "altar",
+      "x": 7,
+      "y": 3,
+      "dialogo": "altar"
+    },
+    {
+      "tipo": "columna",
+      "x": 2,
+      "y": 6
+    },
+    {
+      "tipo": "columna",
+      "x": 15,
+      "y": 6
+    },
+    {
+      "tipo": "columna",
+      "x": 2,
+      "y": 10
+    },
+    {
+      "tipo": "columna",
+      "x": 15,
+      "y": 10
+    },
+    {
+      "tipo": "bancada",
+      "x": 4,
+      "y": 6
+    },
+    {
+      "tipo": "bancada",
+      "x": 11,
+      "y": 6
+    },
+    {
+      "tipo": "bancada",
+      "x": 4,
+      "y": 8
+    },
+    {
+      "tipo": "bancada",
+      "x": 11,
+      "y": 8
+    },
+    {
+      "tipo": "bancada",
+      "x": 4,
+      "y": 10
+    },
+    {
+      "tipo": "bancada",
+      "x": 11,
+      "y": 10
+    }
+  ],
+  "puertas": [
+    {
+      "x": 9,
+      "y": 13,
+      "dibujo": true,
+      "destino": "baeza",
+      "dx": 51,
+      "dy": 26,
+      "mirar": "down",
+      "texto": "Salir"
+    }
+  ],
+  "npcs": [
+    {
+      "personaje": "guia",
+      "x": 13,
+      "y": 4,
+      "mirar": "down",
+      "movimiento": "quieto",
+      "dialogo": "sacristana"
+    }
+  ]
+}

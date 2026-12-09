@@ -1,0 +1,786 @@
+{
+  "_ayuda": "Mapa. Letras: ver 'leyenda'. 'zonas' cambia el rótulo. x,y en casillas.",
+  "nombre": "Baeza",
+  "leyenda": {
+    "c": "adoquin",
+    "d": "dorada",
+    "a": "losa",
+    "T": "tejados",
+    "M": "mirador",
+    "t": "tierra"
+  },
+  "suelo": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccT",
+    "TccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccT",
+    "TccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccT",
+    "TdddddddddddddddddcccccccccccccccccccccddddddddddddddddddddddddT",
+    "TdddddddddddddddddcdddddddddddddddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcdddddddddddddddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcdddddddddddddddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcdddddddddddddddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcddddddaaaaaaaddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcddddddaaaaaaaddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcddddddaaaaaaaddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcddddddaaaaaaaddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcddddddaaaaaaaddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcddddddaaaaaaaddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcddddddaaaaaaaddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcddddddaaaaaaaddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcdddddddddddddddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcdddddddddddddddddddcddddddddddddddddddddddddT",
+    "TdddddddddddddddddcdddddddddddddddddddcddddddddddddddddddddddddT",
+    "TccccccccccccccccccccccccccccccccccccccddddddddddddddddddddddddT",
+    "TccccccccccccccccccccccccccccccccccccccddddddddddddddddddddddddT",
+    "TccccccccccccccccccccccccccccccccccccccddddddddddddddddddddddddT",
+    "TccccccccccccccccccccccccccccccccccccccddddddddddddddddddddddddT",
+    "TccccccccccccccccccccccccccccccccccccccddddddddddddddddddddddddT",
+    "TccccccccccccccccccccccccccccccccccccccddddddddddddddddddddddddT",
+    "TccccccccccccccccccccccccccccccccccccccddddddddddddddddddddddddT",
+    "TccccccccccccccccccccccccccccccccccccccddddddddddddddddddddddddT",
+    "TccccccccccccccccccccccccccccccccccccccddddddddddddddddddddddddT",
+    "TccccccccccccccccccccccccccccccccccccccddddddddddddddddddddddddT",
+    "TddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddT",
+    "TddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddT",
+    "TddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddT",
+    "MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM",
+    "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+    "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+    "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+    "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+    "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt",
+    "tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt"
+  ],
+  "objetos": [
+    {
+      "tipo": "casa_a",
+      "x": 1,
+      "y": 8
+    },
+    {
+      "tipo": "casa_ella",
+      "x": 5,
+      "y": 8
+    },
+    {
+      "tipo": "casa_c",
+      "x": 10,
+      "y": 8
+    },
+    {
+      "tipo": "ayuntamiento",
+      "x": 15,
+      "y": 8,
+      "dialogo": "ayuntamiento"
+    },
+    {
+      "tipo": "casa_b",
+      "x": 24,
+      "y": 8
+    },
+    {
+      "tipo": "universidad",
+      "x": 31,
+      "y": 8,
+      "dialogo": "universidad"
+    },
+    {
+      "tipo": "seminario",
+      "x": 40,
+      "y": 8,
+      "dialogo": "seminario"
+    },
+    {
+      "tipo": "jabalquinto",
+      "x": 52,
+      "y": 8,
+      "dialogo": "jabalquinto"
+    },
+    {
+      "tipo": "casa_populo",
+      "x": 2,
+      "y": 18,
+      "dialogo": "populo"
+    },
+    {
+      "tipo": "puerta_jaen",
+      "x": 1,
+      "y": 27,
+      "dialogo": "puerta_jaen"
+    },
+    {
+      "tipo": "fuente_leones",
+      "x": 10,
+      "y": 22,
+      "dialogo": "leones"
+    },
+    {
+      "tipo": "farola",
+      "x": 10,
+      "y": 15
+    },
+    {
+      "tipo": "farola",
+      "x": 16,
+      "y": 15
+    },
+    {
+      "tipo": "farola",
+      "x": 16,
+      "y": 26
+    },
+    {
+      "tipo": "farola",
+      "x": 9,
+      "y": 27
+    },
+    {
+      "tipo": "soportales",
+      "x": 19,
+      "y": 17
+    },
+    {
+      "tipo": "soportales",
+      "x": 26,
+      "y": 16
+    },
+    {
+      "tipo": "torre",
+      "x": 34,
+      "y": 19,
+      "dialogo": "torre"
+    },
+    {
+      "tipo": "fuente",
+      "x": 27,
+      "y": 22,
+      "dialogo": "fuente"
+    },
+    {
+      "tipo": "naranjo",
+      "x": 20,
+      "y": 24
+    },
+    {
+      "tipo": "naranjo",
+      "x": 20,
+      "y": 28
+    },
+    {
+      "tipo": "naranjo",
+      "x": 23,
+      "y": 24
+    },
+    {
+      "tipo": "naranjo",
+      "x": 23,
+      "y": 28
+    },
+    {
+      "tipo": "naranjo",
+      "x": 32,
+      "y": 24
+    },
+    {
+      "tipo": "naranjo",
+      "x": 32,
+      "y": 28
+    },
+    {
+      "tipo": "naranjo",
+      "x": 35,
+      "y": 24
+    },
+    {
+      "tipo": "naranjo",
+      "x": 35,
+      "y": 28
+    },
+    {
+      "tipo": "banco",
+      "x": 23,
+      "y": 21
+    },
+    {
+      "tipo": "banco",
+      "x": 32,
+      "y": 21
+    },
+    {
+      "tipo": "catedral",
+      "x": 45,
+      "y": 25,
+      "dialogo": "catedral"
+    },
+    {
+      "tipo": "fuente_santamaria",
+      "x": 49,
+      "y": 33,
+      "dialogo": "santamaria"
+    },
+    {
+      "tipo": "farola",
+      "x": 40,
+      "y": 15
+    },
+    {
+      "tipo": "farola",
+      "x": 40,
+      "y": 22
+    },
+    {
+      "tipo": "farola",
+      "x": 61,
+      "y": 31
+    },
+    {
+      "tipo": "farola",
+      "x": 40,
+      "y": 31
+    },
+    {
+      "tipo": "farola",
+      "x": 61,
+      "y": 37
+    },
+    {
+      "tipo": "cipres",
+      "x": 60,
+      "y": 16
+    },
+    {
+      "tipo": "cipres",
+      "x": 61,
+      "y": 16
+    },
+    {
+      "tipo": "cipres",
+      "x": 59,
+      "y": 25
+    },
+    {
+      "tipo": "cipres",
+      "x": 61,
+      "y": 23
+    },
+    {
+      "tipo": "banco",
+      "x": 43,
+      "y": 34
+    },
+    {
+      "tipo": "banco",
+      "x": 55,
+      "y": 34
+    },
+    {
+      "tipo": "cartel",
+      "x": 42,
+      "y": 28,
+      "dialogo": "cartel_santamaria"
+    },
+    {
+      "tipo": "casa_b",
+      "x": 1,
+      "y": 35
+    },
+    {
+      "tipo": "casa_a",
+      "x": 9,
+      "y": 35
+    },
+    {
+      "tipo": "casa_c",
+      "x": 16,
+      "y": 35
+    },
+    {
+      "tipo": "casa_a",
+      "x": 23,
+      "y": 35
+    },
+    {
+      "tipo": "machado",
+      "x": 31,
+      "y": 34,
+      "dialogo": "machado"
+    },
+    {
+      "tipo": "casa_b",
+      "x": 34,
+      "y": 35
+    },
+    {
+      "tipo": "banco",
+      "x": 8,
+      "y": 39
+    },
+    {
+      "tipo": "banco",
+      "x": 24,
+      "y": 39
+    },
+    {
+      "tipo": "banco",
+      "x": 40,
+      "y": 39
+    },
+    {
+      "tipo": "farola",
+      "x": 14,
+      "y": 39
+    },
+    {
+      "tipo": "farola",
+      "x": 30,
+      "y": 39
+    },
+    {
+      "tipo": "farola",
+      "x": 46,
+      "y": 39
+    },
+    {
+      "tipo": "parada",
+      "x": 56,
+      "y": 39,
+      "dialogo": "parada"
+    },
+    {
+      "tipo": "autobus",
+      "x": 57,
+      "y": 39,
+      "dialogo": "parada"
+    },
+    {
+      "tipo": "cartel",
+      "x": 5,
+      "y": 39,
+      "dialogo": "mirador"
+    },
+    {
+      "tipo": "olivo",
+      "x": 1,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 5,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 9,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 13,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 17,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 21,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 25,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 29,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 33,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 37,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 41,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 45,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 49,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 53,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 57,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 61,
+      "y": 43
+    },
+    {
+      "tipo": "olivo",
+      "x": 3,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 7,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 11,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 15,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 19,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 23,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 27,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 31,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 35,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 39,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 43,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 47,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 51,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 55,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 59,
+      "y": 45
+    },
+    {
+      "tipo": "olivo",
+      "x": 1,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 5,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 9,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 13,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 17,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 21,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 25,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 29,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 33,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 37,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 41,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 45,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 49,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 53,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 57,
+      "y": 47
+    },
+    {
+      "tipo": "olivo",
+      "x": 61,
+      "y": 47
+    }
+  ],
+  "puertas": [
+    {
+      "x": 7,
+      "y": 8,
+      "destino": "casa",
+      "dx": 7,
+      "dy": 8,
+      "mirar": "up",
+      "texto": "Entrar en casa"
+    },
+    {
+      "x": 51,
+      "y": 25,
+      "destino": "catedral",
+      "dx": 9,
+      "dy": 12,
+      "mirar": "up",
+      "texto": "Entrar en la catedral"
+    },
+    {
+      "x": 2,
+      "y": 8,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    },
+    {
+      "x": 12,
+      "y": 8,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    },
+    {
+      "x": 19,
+      "y": 8,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    },
+    {
+      "x": 27,
+      "y": 8,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    },
+    {
+      "x": 34,
+      "y": 8,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    },
+    {
+      "x": 45,
+      "y": 8,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    },
+    {
+      "x": 56,
+      "y": 8,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    },
+    {
+      "x": 5,
+      "y": 18,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    },
+    {
+      "x": 4,
+      "y": 35,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    },
+    {
+      "x": 10,
+      "y": 35,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    },
+    {
+      "x": 18,
+      "y": 35,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    },
+    {
+      "x": 24,
+      "y": 35,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    },
+    {
+      "x": 37,
+      "y": 35,
+      "cerrada": "casa_cerrada",
+      "texto": "Abrir"
+    }
+  ],
+  "npcs": [
+    {
+      "personaje": "vecina",
+      "x": 7,
+      "y": 11,
+      "mirar": "down",
+      "movimiento": "quieto",
+      "dialogo": "vecina"
+    },
+    {
+      "personaje": "vecino",
+      "x": 22,
+      "y": 11,
+      "mirar": "left",
+      "movimiento": "pasear",
+      "radio": 5,
+      "dialogo": "vecino"
+    },
+    {
+      "personaje": "guia",
+      "x": 14,
+      "y": 22,
+      "mirar": "left",
+      "movimiento": "girar",
+      "dialogo": "guia"
+    },
+    {
+      "personaje": "estudiante",
+      "x": 42,
+      "y": 11,
+      "mirar": "down",
+      "movimiento": "pasear",
+      "radio": 4,
+      "dialogo": "estudiante"
+    },
+    {
+      "personaje": "vecino",
+      "x": 47,
+      "y": 29,
+      "mirar": "down",
+      "movimiento": "pasear",
+      "radio": 4,
+      "dialogo": "paseante"
+    },
+    {
+      "personaje": "vecina",
+      "x": 20,
+      "y": 39,
+      "mirar": "down",
+      "movimiento": "girar",
+      "dialogo": "olivos"
+    }
+  ],
+  "zonas": [
+    {
+      "nombre": "Plaza del Pópulo",
+      "x": 1,
+      "y": 12,
+      "w": 18,
+      "h": 16
+    },
+    {
+      "nombre": "Plaza de la Constitución",
+      "x": 19,
+      "y": 12,
+      "w": 20,
+      "h": 17
+    },
+    {
+      "nombre": "Plaza de Santa María",
+      "x": 39,
+      "y": 12,
+      "w": 24,
+      "h": 26
+    },
+    {
+      "nombre": "Paseo de las Murallas",
+      "x": 1,
+      "y": 37,
+      "w": 62,
+      "h": 4
+    }
+  ]
+}

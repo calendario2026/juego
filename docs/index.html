@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Mi RPG</title>
+  <script type="module" crossorigin src="./assets/index-D0p1rJHg.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CYMgUitg.css">
+</head>
+<body>
+<div id="controles">
+  <div id="joystick" aria-label="Joystick"><div id="pomo"></div></div>
+  <button id="bA" data-accion="a">A</button>
+  <button id="bB" data-accion="b">B</button>
+  <button id="bR" data-correr aria-label="Correr" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h7M2 12h5M1 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 4h6l3 6 7 3c3 1 3 3 3 5H11z" fill="currentColor"/><path d="M11 20h20" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button id="bM" data-accion="menu">MENÚ</button>
+</div>
+<div id="marco">
+  <div id="juego"></div>
+  <div id="lugar"></div>
+  <div id="aviso" hidden></div>
+  <div id="correr" class="panel"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h7M2 12h5M1 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 4h6l3 6 7 3c3 1 3 3 3 5H11z" fill="currentColor"/><path d="M11 20h20" stroke="currentColor" stroke-width="2"/></svg><span>Shift · correr</span></div>
+  <div id="dialogo" class="panel" hidden><div class="nombre"></div><div class="texto"></div><div class="opciones"></div></div>
+</div>
+<div id="menu" hidden><div class="panel"><h1></h1><p></p><div class="lista"></div></div></div>
+<div id="girar">↻ Gira el teléfono para jugar en horizontal</div>
+<div id="error" hidden></div>
+</body>
+</html>
