@@ -31,6 +31,7 @@ Con `npm start` basta con recargar la página.
 ## Sustituir gráficos
 Los PNG están en `src/assets/`. Personajes: 96×128, fotogramas de 24×32; columnas: quieto, paso A,
 quieto, paso B; filas: abajo, izquierda, derecha, arriba; fondo transparente.
+La protagonista usa el doble de detalle: 192×256, fotogramas de 48×64 (`fotograma` y `escala` en `characters.json`).
 `python3 tools/generar_graficos.py` regenera los provisionales y **sobrescribe** esos archivos.
 
 ## Estructura
