@@ -3,6 +3,8 @@
   "protagonista": {
     "nombre": "Ella (EDITABLE)",
     "sprite": "protagonista",
+    "fotograma": [48, 64],
+    "escala": 0.5,
     "velocidad": 70,
     "velocidadCorriendo": 125
   },

@@ -63,7 +63,6 @@ def frame(c,d,step):
     return im.transpose(Image.FLIP_LEFT_RIGHT) if d=='right' else im
 def C(h): return tuple(int(h[i:i+2],16) for i in (0,2,4))+(255,)
 chars={
- 'protagonista':dict(skin=C('f6c9a4'),hair=C('6b3f2a'),top=C('c9486a'),pant=C('45507a'),shoe=C('efe6dc'),long=True,bow=C('ffd35c')),
  'vecina':dict(skin=C('eab68f'),hair=C('b9b4bd'),top=C('5f8f6b'),pant=C('6a4b5c'),shoe=C('4a3428'),long=False),
  'guia':dict(skin=C('f0bf98'),hair=C('a2542c'),top=C('e0a83c'),pant=C('3f5a50'),shoe=C('4a3428'),long=True),
  'estudiante':dict(skin=C('c98e6a'),hair=C('1f1c26'),top=C('8d6bb0'),pant=C('39455c'),shoe=C('e8e2d8'),long=False),

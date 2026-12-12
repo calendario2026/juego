@@ -3,7 +3,7 @@ import { pies } from '../systems/CollisionSystem.js';
 import { T } from '../config.js';
 export class NPC extends Personaje {
   constructor(scene, def, ficha) {
-    super(scene, ficha.sprite, def.x * T + 8, def.y * T + 14, def.mirar);
+    super(scene, ficha.sprite, def.x * T + 8, def.y * T + 14, def.mirar, ficha.escala);
     this.def = def; this.origen = { x: this.x, y: this.y }; this.espera = 1500; this.andar = 0;
   }
   update(dt, colisiones, otras) {

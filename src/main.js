@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import './estilo.css';
-import { ANCHO, ALTO } from './config.js';
+import { ANCHO, ALTO, ZOOM } from './config.js';
 import { BootScene } from './scenes/BootScene.js';
 import { GameScene } from './scenes/GameScene.js';
 import { crearControles } from './ui/VirtualControls.js';
@@ -14,7 +14,7 @@ async function leer(ruta) {
 async function arrancar() {
   const [characters, dialogues, locations] = await Promise.all(['characters', 'dialogues', 'locations'].map(leer));
   const maps = Object.fromEntries(await Promise.all(locations.mapas.map(async n => [n, await leer(`maps/${n}`)])));
-  const juego = new Phaser.Game({ type: Phaser.AUTO, parent: 'juego', width: ANCHO, height: ALTO, pixelArt: true, backgroundColor: '#241724',
+  const juego = new Phaser.Game({ type: Phaser.AUTO, parent: 'juego', width: ANCHO * ZOOM, height: ALTO * ZOOM, pixelArt: true, backgroundColor: '#241724',
     scale: { mode: Phaser.Scale.NONE }, input: { keyboard: false }, audio: { noAudio: true }, banner: false, scene: [BootScene, GameScene],
     callbacks: { preBoot: g => g.registry.set('datos', { characters, dialogues, locations, maps }) } });
   const ajustar = () => {

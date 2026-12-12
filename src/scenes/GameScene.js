@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { ANCHO, ALTO, T, SOLIDOS } from '../config.js';
+import { ANCHO, ALTO, ZOOM, T, SOLIDOS } from '../config.js';
 import { TILES, TILES_SOLIDOS } from '../systems/tiles.js';
 import { CollisionSystem, pies, solapa } from '../systems/CollisionSystem.js';
 import { entrada } from '../systems/InputSystem.js';
@@ -78,9 +78,9 @@ export class GameScene extends Phaser.Scene {
       this.interactivos.unshift({ caja, texto: p.texto, usar: () => p.cerrada ? this.dialogo.abrir(p.cerrada) : this.cruzar(p) });
     }
     this.npcs = m.npcs.map(d => new NPC(this, d, this.datos.characters[d.personaje]));
-    this.prota = new Personaje(this, this.ficha.sprite, this.estado.x, this.estado.y, this.estado.mirar);
+    this.prota = new Personaje(this, this.ficha.sprite, this.estado.x, this.estado.y, this.estado.mirar, this.ficha.escala);
     const an = cols * T, al = filas * T, cam = this.cameras.main;
-    cam.setBackgroundColor('#241724').setRoundPixels(true);
+    cam.setZoom(ZOOM).setBackgroundColor('#241724').setRoundPixels(true);
     cam.setBounds(Math.min(0, (an - ANCHO) / 2), Math.min(0, (al - ALTO) / 2), Math.max(an, ANCHO), Math.max(al, ALTO));
     cam.startFollow(this.prota.sprite, true);
     this.rotulo();

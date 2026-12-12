@@ -5,10 +5,10 @@ export function crearAnimaciones(scene, clave) {
     scene.anims.create({ key: `${clave}-${d}`, frames: scene.anims.generateFrameNumbers(clave, { start: f * 4, end: f * 4 + 3 }), frameRate: 8, repeat: -1 });
 }
 export class Personaje {
-  constructor(scene, clave, x, y, mirar = 'down') {
+  constructor(scene, clave, x, y, mirar = 'down', escala = 1) {
     this.clave = clave; this.x = x; this.y = y; this.mirar = mirar;
     crearAnimaciones(scene, clave);
-    this.sprite = scene.add.sprite(x, y, clave, 0).setOrigin(0.5, 31 / 32);
+    this.sprite = scene.add.sprite(x, y, clave, 0).setOrigin(0.5, 31 / 32).setScale(escala);
     this.pintar(false);
   }
   pintar(andando) {
