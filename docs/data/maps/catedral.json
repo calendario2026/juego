@@ -1,104 +1,119 @@
 {
-  "nombre": "Catedral de Baeza",
-  "leyenda": {
-    "m": "marmol",
-    "M": "muro",
-    "a": "alfombra"
+ "_ayuda": "Interior hecho con una imagen. \"bloques\" son las zonas por las que no se puede pasar (en píxeles); se generan con tools/aplicar_imagenes.py.",
+ "nombre": "Catedral de Baeza",
+ "tamano": [
+  20,
+  38
+ ],
+ "fondo": "catedral_interior",
+ "bloques": [
+  {
+   "x": 0,
+   "y": 0,
+   "w": 320,
+   "h": 216
   },
-  "suelo": [
-    "MMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMM",
-    "MMMMMMMMMMMMMMMMMM",
-    "mmmmmmmmmmmmmmmmmm",
-    "mmmmmmmmaammmmmmmm",
-    "mmmmmmmmaammmmmmmm",
-    "mmmmmmmmaammmmmmmm",
-    "mmmmmmmmaammmmmmmm",
-    "mmmmmmmmaammmmmmmm",
-    "mmmmmmmmaammmmmmmm",
-    "mmmmmmmmaammmmmmmm",
-    "mmmmmmmmaammmmmmmm",
-    "mmmmmmmmaammmmmmmm",
-    "mmmmmmmmaammmmmmmm"
-  ],
-  "objetos": [
-    {
-      "tipo": "altar",
-      "x": 7,
-      "y": 3,
-      "dialogo": "altar"
-    },
-    {
-      "tipo": "columna",
-      "x": 2,
-      "y": 6
-    },
-    {
-      "tipo": "columna",
-      "x": 15,
-      "y": 6
-    },
-    {
-      "tipo": "columna",
-      "x": 2,
-      "y": 10
-    },
-    {
-      "tipo": "columna",
-      "x": 15,
-      "y": 10
-    },
-    {
-      "tipo": "bancada",
-      "x": 4,
-      "y": 6
-    },
-    {
-      "tipo": "bancada",
-      "x": 11,
-      "y": 6
-    },
-    {
-      "tipo": "bancada",
-      "x": 4,
-      "y": 8
-    },
-    {
-      "tipo": "bancada",
-      "x": 11,
-      "y": 8
-    },
-    {
-      "tipo": "bancada",
-      "x": 4,
-      "y": 10
-    },
-    {
-      "tipo": "bancada",
-      "x": 11,
-      "y": 10
-    }
-  ],
-  "puertas": [
-    {
-      "x": 9,
-      "y": 13,
-      "dibujo": true,
-      "destino": "baeza",
-      "dx": 51,
-      "dy": 26,
-      "mirar": "down",
-      "texto": "Salir"
-    }
-  ],
-  "npcs": [
-    {
-      "personaje": "guia",
-      "x": 13,
-      "y": 4,
-      "mirar": "down",
-      "movimiento": "quieto",
-      "dialogo": "sacristana"
-    }
-  ]
+  {
+   "x": 216,
+   "y": 216,
+   "w": 24,
+   "h": 56
+  },
+  {
+   "x": 96,
+   "y": 216,
+   "w": 24,
+   "h": 56
+  },
+  {
+   "x": 256,
+   "y": 216,
+   "w": 64,
+   "h": 240
+  },
+  {
+   "x": 184,
+   "y": 272,
+   "w": 32,
+   "h": 184
+  },
+  {
+   "x": 96,
+   "y": 272,
+   "w": 56,
+   "h": 184
+  },
+  {
+   "x": 224,
+   "y": 272,
+   "w": 16,
+   "h": 184
+  },
+  {
+   "x": 0,
+   "y": 216,
+   "w": 72,
+   "h": 272
+  },
+  {
+   "x": 248,
+   "y": 456,
+   "w": 72,
+   "h": 32
+  },
+  {
+   "x": 0,
+   "y": 488,
+   "w": 144,
+   "h": 24
+  },
+  {
+   "x": 192,
+   "y": 488,
+   "w": 128,
+   "h": 24
+  },
+  {
+   "x": 0,
+   "y": 512,
+   "w": 320,
+   "h": 96
+  }
+ ],
+ "puntos": [
+  {
+   "x": 139,
+   "y": 197,
+   "w": 56,
+   "h": 21,
+   "dialogo": "altar",
+   "texto": "Mirar"
+  }
+ ],
+ "objetos": [],
+ "puertas": [
+  {
+   "x": 10,
+   "y": 32,
+   "destino": "baeza",
+   "dx": 45,
+   "dy": 16,
+   "mirar": "down",
+   "texto": "Salir"
+  }
+ ],
+ "npcs": [
+  {
+   "personaje": "sacristana",
+   "x": 12,
+   "y": 15,
+   "mirar": "down",
+   "movimiento": "quieto",
+   "dialogo": "sacristana"
+  }
+ ],
+ "entrada": [
+  726,
+  232
+ ]
 }

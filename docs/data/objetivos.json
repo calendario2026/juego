@@ -1,0 +1,26 @@
+{
+ "_ayuda": "EDITABLE. Cada objetivo tiene un texto y un sitio en el plano de Baeza (x,y en píxeles de la imagen de 1672x941; 'edificio' usa la puerta de ese interior). Para cambiar de objetivo desde un diálogo añade \"evento\": \"objetivo:ID\" a una línea.",
+ "inicial": "salir_casa",
+ "objetivos": {
+  "salir_casa": {
+   "texto": "Sal de Casa de Marta y baja hacia la plaza. (EDITABLE)",
+   "edificio": "casa_marta"
+  },
+  "ir_instituto": {
+   "texto": "Ve al IES Santísima Trinidad. (EDITABLE)",
+   "edificio": "instituto"
+  },
+  "ir_catedral": {
+   "texto": "Visita la catedral de Baeza. (EDITABLE)",
+   "edificio": "catedral"
+  },
+  "ir_parque": {
+   "texto": "Pasea por el parque y entra en Villa Kunterbunt. (EDITABLE)",
+   "edificio": "casa_parque"
+  },
+  "ir_villa": {
+   "texto": "Ve a Villa Kunterbunt. (EDITABLE)",
+   "edificio": "casa_parque"
+  }
+ }
+}

@@ -53,8 +53,8 @@
       "y": 9,
       "dibujo": true,
       "destino": "baeza",
-      "dx": 7,
-      "dy": 9,
+      "dx": 70,
+      "dy": 80,
       "mirar": "down",
       "texto": "Salir"
     }
