@@ -4,10 +4,11 @@ import { T } from '../config.js';
 export class NPC extends Personaje {
   constructor(scene, def, ficha) {
     super(scene, ficha.sprite, def.x * T + 8, def.y * T + 14, def.mirar, ficha.escala);
-    this.def = def; this.origen = { x: this.x, y: this.y }; this.espera = 1500; this.andar = 0;
+    this.def = def; this.ficha = ficha; this.origen = { x: this.x, y: this.y }; this.espera = 1500; this.andar = 0;
   }
   update(dt, colisiones, otras) {
-    if (this.def.movimiento !== 'pasear' && this.def.movimiento !== 'girar') return this.pintar(false);
+    if (this.huyendo) return this.pintar(true);   // corriendo (lo mueve un tween)
+    if (!this.ficha?.principal || (this.def.movimiento !== 'pasear' && this.def.movimiento !== 'girar')) return this.pintar(false);   // los NPC normales no se mueven ni giran
     if (this.andar > 0) {
       const [vx, vy] = VEC[this.mirar], paso = 30 * dt / 1000;
       const p = colisiones.mover(this.x, this.y, vx * paso, vy * paso, otras);
@@ -23,5 +24,6 @@ export class NPC extends Personaje {
     }
     this.pintar(false);
   }
+  pintar(andando) { super.pintar(andando); if (this.def?.elev) this.sprite.y -= this.def.elev; }
   get caja() { return pies(this.x, this.y); }
 }

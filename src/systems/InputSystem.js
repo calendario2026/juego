@@ -12,6 +12,11 @@ class Entrada {
       if (d) { this.pila = this.pila.filter(k => k.code !== e.code); this.pila.push({ code: e.code, d }); this.cola.push(d); }
       else if (['Enter', 'NumpadEnter', 'Space', 'KeyE'].includes(e.code)) this.cola.push('a');
       else if (e.code === 'Escape') this.cola.push('menu');
+      else if (e.code === 'KeyM') this.cola.push('mapa');
+      else if (e.code === 'KeyL') this.cola.push('limites');
+      else if (e.code === 'KeyJ') this.cola.push('diario');
+      else if (e.code === 'KeyI') this.cola.push('inventario');
+      else if (e.code === 'KeyN') this.cola.push('sonido');
     });
     addEventListener('keyup', e => { this.shift.delete(e.code); this.pila = this.pila.filter(k => k.code !== e.code); });
     addEventListener('blur', () => this.soltar());

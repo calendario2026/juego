@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { ANCHO, ALTO, ZOOM, T, SOLIDOS } from '../config.js';
+import { ZOOM, T, SOLIDOS } from '../config.js';
 import { TILES, TILES_SOLIDOS } from '../systems/tiles.js';
 import { CollisionSystem, pies, solapa } from '../systems/CollisionSystem.js';
 import { entrada } from '../systems/InputSystem.js';
@@ -8,6 +8,13 @@ import { Personaje, VEC } from '../entities/Personaje.js';
 import { NPC } from '../entities/NPC.js';
 import { DialogueBox } from '../ui/DialogueBox.js';
 import { Menu } from '../ui/Menu.js';
+import { Plano } from '../ui/Plano.js';
+import { Historia } from '../systems/Historia.js';
+import { sonidos } from '../systems/Sonidos.js';
+import { Avisos } from '../ui/Avisos.js';
+import { Fotogramas } from '../ui/Fotogramas.js';
+import { Minijuegos } from '../ui/Minijuegos.js';
+import { retrato } from '../recursos.js';
 
 const OPUESTO = { up: 'down', down: 'up', left: 'right', right: 'left' };
 
@@ -16,8 +23,13 @@ export class GameScene extends Phaser.Scene {
   create() {
     this.datos = this.registry.get('datos');
     this.ficha = this.datos.characters.protagonista;
-    this.dialogo = new DialogueBox(this.datos.dialogues, this.ficha.nombre.replace(/\s*\(EDITABLE\)/, ''), ev => { this.estado.eventos[ev] = true; });
+    this.historia = new Historia(this.datos.historia); this.avisos = new Avisos(this.historia); this.fotos = new Fotogramas(this.datos.historia.fotogramas); this.mini = new Minijuegos(null, this);
+    this.dialogo = new DialogueBox(this.datos.dialogues, this.ficha.nombre.replace(/\s*\(EDITABLE\)/, ''), ev => this.ejecutar(ev), (q, ex) => this.infoHabla(q, ex));
+    this.dialogo.alCerrar = () => this.alCerrarDialogo();
     this.menu = new Menu();
+    this.plano = new Plano(this.textures.get('baeza_mapa').getSourceImage());
+    try { this.limites = localStorage.getItem('mi-rpg-limites') === '1'; } catch { this.limites = false; }
+    this.scale.on('resize', () => this.tamMapa && this.encuadrar());
     this.aviso = document.getElementById('aviso');
     this.cambiando = false;
     this.nuevoEstado();
@@ -25,25 +37,75 @@ export class GameScene extends Phaser.Scene {
     this.menuTitulo();
     window.__juego = this; // usado por las pruebas automáticas
   }
-  nuevoEstado() { const i = this.datos.locations.inicio; this.estado = { mapa: i.mapa, x: i.x * T + 8, y: i.y * T + 14, mirar: i.mirar, eventos: {} }; }
+  nuevoEstado() { const i = this.datos.locations.inicio; this.estado = { mapa: i.mapa, x: i.x * T + 8, y: i.y * T + 14, mirar: i.mirar, eventos: {}, objetivo: this.datos.objetivos.inicial }; this.historia.preparar(this.estado); }
   menuTitulo() {
     const items = [];
     if (SaveSystem.cargar()) items.push({ texto: 'Continuar', accion: () => this.continuar() });
-    items.push({ texto: 'Nueva partida', accion: () => { this.menu.cerrar(); this.nuevoEstado(); this.cargarMapa(this.estado.mapa); this.dialogo.abrir('intro'); } });
+    items.push({ texto: 'Nueva partida', accion: () => { this.menu.cerrar(); this.nuevoEstado(); this.cargarMapa(this.estado.mapa); this.dialogo.abrir('h_intro'); } });
     this.menu.abrir('Mi RPG', 'Título provisional · EDITABLE', items);
   }
   continuar() {
     const e = SaveSystem.cargar(); if (!e || !this.datos.maps[e.mapa]) return;
-    this.menu.cerrar(); this.estado = e; this.cargarMapa(e.mapa);
+    this.menu.cerrar(); this.estado = { objetivo: this.datos.objetivos.inicial, ...e }; this.historia.preparar(this.estado, !e.paso); this.cargarMapa(e.mapa);
+    if (!this.col.libre(pies(this.prota.x, this.prota.y))) { const q = this.col.cercano(this.prota.x, this.prota.y); this.prota.x = q.x; this.prota.y = q.y; }
   }
   menuPausa(nota = '') {
     const seguir = () => this.menu.cerrar();
     this.menu.abrir('Pausa', nota, [
       { texto: 'Seguir jugando', accion: seguir },
+      { texto: 'Misiones (J)', accion: () => { this.menu.cerrar(); this.avisos.diario(); } },
+      { texto: 'Inventario (I)', accion: () => { this.menu.cerrar(); this.avisos.inventario(); } },
+      { texto: 'Ver plano (M)', accion: () => { this.menu.cerrar(); this.abrirPlano(); } },
+      { texto: `Ver límites (L): ${this.limites ? 'sí' : 'no'}`, accion: () => { this.alternarLimites(); this.menuPausa(); } },
+      { texto: `Sonido (N): ${sonidos.mudo ? 'no' : 'sí'}`, accion: () => { sonidos.alternar(); this.menuPausa(); } },
       { texto: 'Guardar partida', accion: () => this.menuPausa(this.guardar() ? 'Partida guardada.' : 'Este navegador no permite guardar.') },
       { texto: 'Cargar partida', accion: () => SaveSystem.cargar() ? this.continuar() : this.menuPausa('No hay partida guardada.') },
       { texto: 'Volver al título', accion: () => this.menuTitulo() },
     ], seguir);
+  }
+  fijarObjetivo() { this.pintarObjetivo(); }   // (compatibilidad: el objetivo ahora sale del paso actual de la historia)
+  /** Dónde está el objetivo actual sobre la imagen del plano de Baeza. */
+  metaPlano() {
+    const p = this.historia.paso, m = p?.meta; if (!m) return null;
+    const pos = m.edificio ? this.datos.maps[m.edificio]?.entrada : [m.x, m.y];
+    const todas = (p.metas ?? []).map(q => ({ x: q.x, y: q.y, nombre: q.nombre }));
+    return pos ? { x: pos[0], y: pos[1], texto: this.textoPaso(p), todas } : null;
+  }
+  /** Texto del objetivo; {sacos} y {esq} se sustituyen por lo que llevas hecho. */
+  textoPaso(p) {
+    const H = this.historia, sacos = ['luna', 'trueno', 'estrella'].filter(o => H.tiene(o)).length, esq = ['esq1', 'esq2', 'esq3', 'esq4'].filter(f => H.cumple(f)).length;
+    const v = p.variantes?.find(q => H.cumple(q.si));
+    return (v?.texto ?? p.texto).replaceAll('{sacos}', sacos).replaceAll('{esq}', esq);
+  }
+  pintarObjetivo() {
+    const m = this.metaPlano(), el = document.getElementById('objetivo');
+    el.hidden = !m; if (m) el.textContent = `Objetivo: ${m.texto}`;
+  }
+  abrirPlano() {
+    const yo = this.mapa.fondo ? { x: this.prota.x * (1 / (this.mapa.escalaFondo ?? 1)), y: this.prota.y / (this.mapa.escalaFondo ?? 1) } : { x: this.mapa.entrada[0], y: this.mapa.entrada[1] };
+    this.plano.abrir(yo, this.metaPlano(), document.getElementById('lugar').textContent);
+  }
+  alternarLimites() {
+    this.limites = !this.limites; try { localStorage.setItem('mi-rpg-limites', this.limites ? '1' : '0'); } catch {}
+    this.dibujarLimites();
+  }
+  /** Capa roja translúcida con todo lo que NO se puede pisar. */
+  dibujarLimites() {
+    this.capaLimites?.forEach(o => o.destroy()); this.capaLimites = [];
+    if (!this.limites) return;
+    const g = this.col;
+    if (g.grid) {
+      const k = `limites-${this.estado.mapa}`;
+      if (!this.textures.exists(k)) {
+        const tx = this.textures.createCanvas(k, g.mw, g.mh), ctx = tx.getContext(), im = ctx.createImageData(g.mw, g.mh);
+        for (let i = 0; i < g.grid.length; i++) if (g.grid[i]) { im.data[i * 4] = 255; im.data[i * 4 + 1] = 30; im.data[i * 4 + 2] = 60; im.data[i * 4 + 3] = 105; }
+        ctx.putImageData(im, 0, 0); tx.refresh();
+      }
+      this.capaLimites.push(this.add.image(0, 0, k).setOrigin(0).setScale(g.celda).setDepth(900));
+    }
+    const gr = this.add.graphics().setDepth(901); gr.fillStyle(0xff1e3c, 0.35); gr.lineStyle(1, 0xffffff, 0.8);
+    for (const c of g.cajas) { gr.fillRect(c.x, c.y, c.w, c.h); gr.strokeRect(c.x, c.y, c.w, c.h); }
+    this.capaLimites.push(gr);
   }
   guardar() { Object.assign(this.estado, { x: this.prota.x, y: this.prota.y, mirar: this.prota.mirar }); return SaveSystem.guardar(this.estado); }
 
@@ -51,9 +113,16 @@ export class GameScene extends Phaser.Scene {
     const m = this.datos.maps[id];
     this.children.removeAll(true);
     this.mapa = m; this.estado.mapa = id;
-    const filas = m.suelo.length, cols = m.suelo[0].length;
+    const ex = this.datos.historia.colocacion?.[id] ?? {}, H = this.historia, ok = d => H.cumple(d.si) && ![].concat(d.no ?? []).some(c => H.cumple(c));
+    this.espera = false;
+    const filas = m.suelo ? m.suelo.length : m.tamano[1], cols = m.suelo ? m.suelo[0].length : m.tamano[0];
     this.col = new CollisionSystem(cols, filas);
     this.interactivos = [];
+    if (m.fondo) {  // mapa hecho con una imagen: 'mascara' (rejilla) y/o 'bloques' (cajas) marcan lo que no se puede pisar
+      this.add.image(0, 0, ex.fondos?.find(f => H.cumple(f.si))?.fondo ?? m.fondo).setOrigin(0).setScale(m.escalaFondo ?? 1).setDepth(-10);
+      if (m.mascara) this.col.setMascara(m.mascara, m.celda ?? 4);
+      for (const b of m.bloques ?? []) this.col.add({ ...b });
+    } else {
     const lienzo = `suelo-${id}`;
     if (!this.textures.exists(lienzo)) {
       const tx = this.textures.createCanvas(lienzo, cols * T, filas * T), ctx = tx.getContext(), hoja = this.textures.get('baldosas').getSourceImage();
@@ -62,6 +131,12 @@ export class GameScene extends Phaser.Scene {
     }
     this.add.image(0, 0, lienzo).setOrigin(0).setDepth(-10);
     m.suelo.forEach((f, y) => [...f].forEach((c, x) => { if (TILES_SOLIDOS.has(m.leyenda[c])) this.col.add({ x: x * T, y: y * T, w: T, h: T }); }));
+    }
+    for (const o of m.superposiciones ?? []) {  // trozos de la imagen que se dibujan POR ENCIMA de la protagonista (p. ej. un muro que se cruza por debajo)
+      const e = m.escalaFondo ?? 1;
+      this.add.image(0, 0, m.fondo).setOrigin(0).setScale(e).setCrop(o.x / e, o.y / e, o.w / e, o.h / e).setDepth(100000);
+    }
+    for (const p of m.puntos ?? []) this.interactivos.push({ caja: { x: p.x, y: p.y, w: p.w, h: p.h }, texto: p.texto ?? 'Mirar', usar: () => this.dialogo.abrir(p.dialogo) });
     for (const o of m.objetos) {
       const img = this.add.image(0, 0, o.tipo).setOrigin(0.5, 1);
       // x,y = casilla inferior izquierda del objeto
@@ -72,24 +147,55 @@ export class GameScene extends Phaser.Scene {
       if (o.dialogo) this.interactivos.push({ caja, texto: 'Mirar', usar: () => this.dialogo.abrir(o.dialogo) });
     }
     for (const p of m.puertas) {
-      const caja = { x: p.x * T, y: p.y * T, w: T, h: T };
+      if (p.oculta || ex.quitarPuertas?.includes(p.caja?.x) || (p.no && H.cumple(p.no))) continue;
+      const caja = p.caja ? { ...p.caja } : { x: p.x * T, y: p.y * T, w: T, h: T };
       if (p.dibujo) this.add.image(p.x * T + 8, (p.y + 1) * T, 'puerta').setOrigin(0.5, 1).setDepth(-5);
-      this.col.add(caja);
+      if (p.solido !== false) this.col.add(caja);
       this.interactivos.unshift({ caja, texto: p.texto, usar: () => p.cerrada ? this.dialogo.abrir(p.cerrada) : this.cruzar(p) });
     }
-    this.npcs = m.npcs.map(d => new NPC(this, d, this.datos.characters[d.personaje]));
+    this.decorId = {};
+    this.npcs = m.npcs.filter(d => !d.si || H.cumple(d.si)).map(d => new NPC(this, d, this.datos.characters[d.personaje]));
+    // ---- Historia: personajes, objetos, puntos y puertas que dependen del progreso (public/data/historia.json)
+    for (const d of ex.decor ?? []) {
+      if (!ok(d)) continue;
+      const im = this.add.image(d.px, d.py, d.tipo).setOrigin(0.5, 1).setScale(d.escala ?? 1).setDepth(d.py + (d.dp ?? -2));
+      if (d.id) (this.decorId ??= {})[d.id] = im;
+      if (d.solido) this.col.add({ x: d.px - d.solido[0] / 2, y: d.py - d.solido[1], w: d.solido[0], h: d.solido[1] });
+    }
+    for (const p of ex.puntos ?? []) {
+      const c = { ...p.caja }, centro = { x: c.x + c.w / 2, y: c.y + c.h / 2 };
+      if (p.flecha && ok(p)) {   // flecha amarilla que rebota sobre el punto
+        const fl = this.add.image(centro.x, c.y - 4, 'obj_flecha').setOrigin(0.5, 1).setDepth(8000);
+        this.tweens.add({ targets: fl, y: c.y + 2, duration: 420, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      }
+      this.interactivos.unshift({ caja: c, texto: p.texto ?? 'Mirar', cond: () => ok(p), usar: () => {
+        if (p.dialogo) this.dialogo.abrir(p.dialogo); else if (p.juego) this.abrirMini(p.juego, centro); else if (p.accion) {
+          if (!p.accion.includes('foto:')) { this.ejecutar(p.accion); this.refrescar(); if (p.despues) this.dialogo.abrir(p.despues); }
+          else Promise.resolve(this.ejecutar(p.accion)).then(() => { this.refrescar(); if (p.despues) this.dialogo.abrir(p.despues); }); } } });
+    }
+    for (const p of ex.puertas ?? []) {
+      const caja = this.col.add({ ...p.caja });
+      this.interactivos.unshift({ caja, texto: p.texto, usar: () => H.cumple(p.si) ? this.cruzar(p) : this.dialogo.abrir(H.dialogo(p, p.cerrada)) });
+    }
+    for (const d of ex.npcs ?? []) if (ok(d)) this.npcs.push(new NPC(this, { ...d, x: (d.px - 8) / T, y: (d.py - 14) / T }, this.datos.characters[d.personaje]));
+    this.versionVista = H.version;
     this.prota = new Personaje(this, this.ficha.sprite, this.estado.x, this.estado.y, this.estado.mirar, this.ficha.escala);
     const an = cols * T, al = filas * T, cam = this.cameras.main;
     cam.setZoom(ZOOM).setBackgroundColor('#241724').setRoundPixels(true);
-    cam.setBounds(Math.min(0, (an - ANCHO) / 2), Math.min(0, (al - ALTO) / 2), Math.max(an, ANCHO), Math.max(al, ALTO));
+    this.tamMapa = { an, al }; this.encuadrar();
     cam.startFollow(this.prota.sprite, true);
-    this.rotulo();
+    this.rotulo(); this.pintarObjetivo(); this.dibujarLimites();
   }
   rotulo() {
     const x = this.prota.x / T, y = (this.prota.y - 4) / T;
     const z = this.mapa.zonas?.find(z => x >= z.x && x < z.x + z.w && y >= z.y && y < z.y + z.h);
     const texto = z ? `Baeza · ${z.nombre}` : this.mapa.nombre, el = document.getElementById('lugar');
     if (el.textContent !== texto) el.textContent = texto;
+  }
+  /** Límites de la cámara según el mapa y el tamaño actual de la pantalla; si el mapa es pequeño queda centrado. */
+  encuadrar() {
+    const cam = this.cameras.main, { an, al } = this.tamMapa, vw = cam.width / ZOOM, vh = cam.height / ZOOM;
+    cam.setBounds(Math.min(0, (an - vw) / 2), Math.min(0, (al - vh) / 2), Math.max(an, vw), Math.max(al, vh));
   }
   cruzar(p) {
     this.cambiando = true;
@@ -102,25 +208,137 @@ export class GameScene extends Phaser.Scene {
       this.cambiando = false;
     });
   }
+  /** Lo más cercano con lo que se puede interactuar, en cualquier dirección (alcance ALCANCE píxeles alrededor de los pies). */
   objetivo() {
-    const [vx, vy] = VEC[this.prota.mirar], c = pies(this.prota.x, this.prota.y);
-    const zona = { x: c.x + vx * 10, y: c.y + vy * 10, w: c.w, h: c.h };
-    const npc = this.npcs.find(n => solapa(zona, n.caja));
-    if (npc) return { texto: 'Hablar', usar: () => { npc.mirar = OPUESTO[this.prota.mirar]; npc.andar = 0; npc.pintar(false); this.dialogo.abrir(npc.def.dialogo); } };
-    return this.interactivos.find(i => solapa(zona, i.caja));
+    const c = pies(this.prota.x, this.prota.y), ALCANCE = 20;
+    const dist = r => Math.hypot(Math.max(r.x - (c.x + c.w), c.x - (r.x + r.w), 0), Math.max(r.y - (c.y + c.h), c.y - (r.y + r.h), 0));
+    let mejor = null, md = ALCANCE + 1;
+    for (const n of this.npcs) { const d = dist(n.caja) - 4; if (d <= ALCANCE && d < md) { md = d; mejor = { npc: n }; } }
+    for (const i of this.interactivos) { if (i.cond && !i.cond()) continue; const d = dist(i.caja); if (d <= ALCANCE && d < md) { md = d; mejor = { i }; } }
+    if (!mejor) return null;
+    if (mejor.i) return mejor.i;
+    const npc = mejor.npc;
+    return { texto: 'Hablar', usar: () => {
+      if (npc.ficha?.principal) {   // solo los importantes se giran hacia ti
+        const dx = this.prota.x - npc.x, dy = this.prota.y - npc.y;
+        npc.mirar = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'); npc.andar = 0; npc.pintar(false);
+      }
+      this.dialogo.abrir(this.historia.dialogo(npc.def, npc.def.dialogo)); } };
+  }
+  // ------------------------------------------------------------------ historia: eventos, escenas y minijuegos
+  infoHabla(q, ex) {
+    const f = this.datos.characters[q]; if (!f) return null;
+    return { nombre: f.nombre.replace(/\s*\(EDITABLE\)/, ''), color: f.color, retrato: retrato(f.retrato ?? q, ex), lado: q === 'protagonista' ? 'der' : 'izq' };
+  }
+  /** Ejecuta eventos "a;b;c" uno detrás de otro; si alguno es una animación devuelve una promesa. */
+  ejecutar(ev) {
+    const partes = String(ev).split(';').filter(Boolean);
+    const correr = i => { for (; i < partes.length; i++) { const r = this.evento1(partes[i]); if (r?.then) return r.then(() => correr(i + 1)); } };
+    return correr(0);
+  }
+  evento1(e) {
+    const k = e.split(':')[0], v = e.slice(k.length + 1), H = this.historia;
+    switch (k) {
+      case 'paso': H.irA(v).forEach(a => this.avisos.banner(a.tipo, a.texto)); this.pintarObjetivo(); try { this.guardar(); } catch {} return;
+      case 'flag': H.poner(v); return this.pintarObjetivo();
+      case 'unflag': return H.poner(v, false);
+      case 'dar': H.dar(v); this.pintarObjetivo(); return this.avisos.banner('objeto', `Has conseguido: ${H.d.objetos[v]?.nombre ?? v}`);
+      case 'quitar': H.quitar(v); return this.pintarObjetivo();
+      case 'sonido': return sonidos.sonar(v);
+      case 'marcha': return this.marcha(v);
+      case 'explosion': return this.explosion();
+      case 'huir': return this.huir(v);
+      case 'banner': return this.avisos.banner('nueva', v);
+      case 'foto': return this.fotos.mostrar(v);
+      case 'juego': return void setTimeout(() => this.abrirMini(v), 0);
+      case 'objetivo': return;
+      case 'ir': return void setTimeout(() => { const p = this.mapa.puertas.find(q => q.id === v); if (p) this.cruzar(p); }, 30);
+      default: this.estado.eventos[e] = true;
+    }
+  }
+  /** Los manifestantes (tus 4 figuras caminando) salen del Paseo hacia abajo; v = id del decorado del grupo. */
+  marcha(v) {
+    const g = this.decorId?.[v]; if (!g) return;
+    const x0 = g.x, y0 = g.y - 8; g.destroy();
+    return new Promise(res => {
+      const fig = [-48, -16, 16, 48].map((dx, i) => this.add.image(x0 + dx, y0 - 22 * (i % 2), `manif_marcha${i + 1}`).setOrigin(0.5, 1).setDepth(7000));
+      this.tweens.add({ targets: fig, y: '+=150', duration: 4200, ease: 'Linear',
+        onComplete: () => { fig.forEach(f => f.destroy()); res(); } });
+      this.tweens.add({ targets: fig, angle: { from: -3, to: 3 }, duration: 260, yoyo: true, repeat: -1 });
+    });
+  }
+  /** Pantalla en negro con el sonido 'explosion' (la duración está en historia.json → ajustes.explosionNegroMs); después Marta y Rogelio aparecen fuera, con el instituto derrumbado. */
+  explosion() {
+    const neg = document.getElementById('negro'), H = this.historia, ms = this.datos.historia.ajustes?.explosionNegroMs ?? 3600;
+    return new Promise(res => {
+      this.cambiando = true; neg.classList.add('on'); sonidos.sonar('explosion');
+      setTimeout(() => {
+        H.poner('derrumbado'); H.quitar('polvo');
+        Object.assign(this.estado, { x: 504, y: 526, mirar: 'right' }); this.cargarMapa('baeza');
+        this.pendiente = 'h_rog_fuera'; this.cambiando = false; neg.classList.remove('on'); res();
+      }, ms + 350);
+    });
+  }
+  /** El personaje (id del overlay) sale corriendo hacia abajo y desaparece. */
+  huir(id) {
+    const n = this.npcs.find(q => q.def.id === id); if (!n) return;
+    return new Promise(res => {
+      n.mirar = 'down'; n.huyendo = true;
+      this.tweens.add({ targets: n, y: n.y + 170, duration: 1700, ease: 'Sine.easeIn', onComplete: () => { n.huyendo = false; this.historia.poner('rogelio_huyo'); res(); } });
+    });
+  }
+  alCerrarDialogo() {
+    if (!this.cambiando && this.historia.version !== this.versionVista) this.refrescar();
+    if (this.pendiente) { const d = this.pendiente; this.pendiente = null; this.dialogo.abrir(d); }
+  }
+  /** Vuelve a colocar personajes y objetos del mapa actual según el progreso (la protagonista no se mueve). */
+  refrescar() {
+    if (!this.prota || this.cambiando) return;
+    Object.assign(this.estado, { x: this.prota.x, y: this.prota.y, mirar: this.prota.mirar }); this.cargarMapa(this.estado.mapa);
+  }
+  abrirMini(v, centro) {
+    const [tipo, arg] = v.split(':'), cam = this.cameras.main, H = this.historia;
+    if (tipo === 'pared') {
+      this.ocupado = true; cam.stopFollow(); sonidos.sonar('click');
+      cam.pan(centro.x, centro.y, 600, 'Sine.easeInOut', true); cam.zoomTo(ZOOM * 3, 600);
+      setTimeout(() => { this.ocupado = false; this.mini.pared(arg, H.d.paredCorrecta); }, 700);
+    } else if (tipo === 'alquimia') {
+      if (['luna', 'trueno', 'estrella'].every(o => H.tiene(o))) this.mini.alquimia(); else this.dialogo.abrir('h_caldero_falta');
+    } else if (tipo === 'esquina') {
+      H.poner(arg); sonidos.sonar('recoger'); this.pintarObjetivo(); this.refrescar();
+      { const n = ['esq1', 'esq2', 'esq3', 'esq4'].filter(f => H.cumple(f)).length; this.dialogo.abrir(n >= 4 ? 'h_esquinas_ok' : `h_esquina${n}`); }
+    }
+  }
+  /** Se llama al cerrar una vista interactiva (pared o caldero). */
+  alCerrarMini(r) {
+    const cam = this.cameras.main, H = this.historia;
+    if (r.alquimia) { if (r.exito) { this.ejecutar('quitar:luna;quitar:trueno;quitar:estrella;dar:polvo'); this.refrescar(); } return; }
+    this.ocupado = true; cam.zoomTo(ZOOM, 400); cam.pan(this.prota.x, this.prota.y, 400, 'Sine.easeInOut', true);
+    setTimeout(() => {
+      this.ocupado = false; cam.startFollow(this.prota.sprite, true);
+      this.dialogo.abrir(r.hallado ? 'h_pared_ok' : r.id !== H.d.paredCorrecta ? 'h_pared_vacia' : 'h_pared_otra');
+    }, 450);
   }
   update(_, delta) {
     const dt = Math.min(delta, 50);
     for (const a of entrada.leer()) {
-      if (this.cambiando) continue;
+      if (this.cambiando || this.ocupado) continue;
+      if (this.fotos.abierto) { this.fotos.accion(a); continue; }
+      if (this.avisos.panelAbierto) { if (['a', 'b', 'menu', 'diario', 'inventario'].includes(a)) this.avisos.cerrarPanel(); continue; }
+      if (this.mini.abierto) { this.mini.accion(a); continue; }
+      if (a === 'sonido') { this.avisos.banner('objeto', `Sonido: ${sonidos.alternar() ? 'no' : 'sí'}`); continue; }
+      if ((a === 'diario' || a === 'inventario') && !this.menu.abierto && !this.dialogo.abierto && !this.plano.abierto) { a === 'diario' ? this.avisos.diario() : this.avisos.inventario(); continue; }
+      if (this.plano.abierto) { if (['a', 'b', 'menu', 'mapa'].includes(a)) this.plano.cerrar(); continue; }
+      if (a === 'limites' && !this.menu.abierto) { this.alternarLimites(); continue; }
+      if (a === 'mapa') { if (!this.menu.abierto && !this.dialogo.abierto) this.abrirPlano(); continue; }
       if (this.menu.abierto) this.menu.accion(a);
       else if (this.dialogo.abierto) this.dialogo.accion(a === 'menu' ? 'b' : a);
       else if (a === 'menu') this.menuPausa();
       else if (a === 'a') this.objetivo()?.usar();
     }
-    const parado = this.menu.abierto || this.dialogo.abierto || this.cambiando;
+    const parado = this.menu.abierto || this.dialogo.abierto || this.cambiando || this.plano.abierto || this.ocupado || this.mini.abierto || this.fotos.abierto || this.avisos.panelAbierto;
     document.body.classList.toggle('conversando', this.dialogo.abierto);
-    if (parado) { this.prota.pintar(false); this.npcs.forEach(n => n.pintar(false)); this.aviso.hidden = true; return; }
+    if (parado) { this.prota.pintar(false); this.npcs.forEach(n => !n.guion && n.pintar(false)); this.aviso.hidden = true; return; }
     const d = entrada.direccion;
     let andando = false;
     if (d) {
@@ -136,7 +354,7 @@ export class GameScene extends Phaser.Scene {
     this.prota.sprite.anims.timeScale = corre ? 1.7 : 1;
     document.getElementById('correr').classList.toggle('activo', corre);
     this.rotulo();
-    for (const n of this.npcs) n.update(dt, this.col, [pies(this.prota.x, this.prota.y), ...this.npcs.filter(o => o !== n).map(o => o.caja)]);
+    for (const n of this.npcs) !n.guion && n.update(dt, this.col, [pies(this.prota.x, this.prota.y), ...this.npcs.filter(o => o !== n).map(o => o.caja)]);
     const o = this.objetivo();
     this.aviso.hidden = !o;
     if (o) this.aviso.textContent = `${document.getElementById('controles').classList.contains('visible') ? 'A' : 'Intro'} · ${o.texto}`;
