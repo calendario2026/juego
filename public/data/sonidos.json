@@ -1,0 +1,14 @@
+{
+ "_ayuda": "Para usar un sonido tuyo: sube el archivo (mp3 u ogg) a la carpeta public/sonidos y escribe aquí su ruta, por ejemplo \"llave\": \"sonidos/llave.mp3\". Si lo dejas vacío suena el sonido de prueba. Nombres: llave, explosion (dura unos 3,6 s: es lo que dura la pantalla en negro), nueva, completada, capitulo, recoger, error, chispa, burbuja, misterio, click.",
+ "llave": "",
+ "nueva": "",
+ "completada": "",
+ "capitulo": "",
+ "recoger": "",
+ "error": "",
+ "chispa": "",
+ "burbuja": "",
+ "misterio": "",
+ "click": "",
+ "explosion": ""
+}

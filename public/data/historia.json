@@ -1,0 +1,1025 @@
+{
+ "_ayuda": "EDITABLE. Lógica de la historia (independiente de los gráficos). 'pasos' = misión activa en orden; 'colocacion' = personajes, objetos y puntos que se añaden a cada mapa según el progreso. Condiciones: en:PASO (es el paso actual), ya:PASO (actual o pasado), antes:PASO, FLAG, !FLAG, tiene:OBJETO (varias = lista, todas deben cumplirse). Eventos (en 'evento'/'antes' de un diálogo, separados por ;): paso:ID, flag:X, dar:OBJETO, quitar:OBJETO, foto:NOMBRE (fotograma a pantalla oscura, ver \"fotogramas\"), banner:TEXTO.",
+ "inicio": "s_inicio",
+ "paredCorrecta": "leones",
+ "misiones": {
+  "m1": {
+   "nombre": "Baeza Gatuna",
+   "descripcion": "El alcalde necesita tu ayuda: un grupo de manifestantes ocupa el Paseo."
+  },
+  "m2": {
+   "nombre": "El hombre que no puede olvidar",
+   "descripcion": "Un hombre atormentado repite tu nombre en el Albacara."
+  },
+  "m3": {
+   "nombre": "Mirar más de cerca",
+   "descripcion": "Alguien escribió un nombre en una pared de Baeza. Hay que encontrarlo."
+  },
+  "m4": {
+   "nombre": "Rogelio Chicharro",
+   "descripcion": "El director del instituto sabe algo de la llave… y tiene un favor que pedirte."
+  },
+  "m5": {
+   "nombre": "La llave de la Catedral",
+   "descripcion": "Rogelio entregó la llave a alguien que podía custodiarla mejor."
+  },
+  "m6": {
+   "nombre": "La puerta de Villa Kunterbunt",
+   "descripcion": "Es hora de abrir la puerta del fondo de la cafetería."
+  }
+ },
+ "pasos": [
+  {
+   "id": "s_inicio",
+   "mision": "m1",
+   "texto": "Empieza el día en Casa de Marta.",
+   "meta": {
+    "edificio": "casa_marta"
+   }
+  },
+  {
+   "id": "s_alcalde",
+   "mision": "m1",
+   "texto": "Habla con el alcalde en la Plaza de los Leones.",
+   "nueva": "NUEVA MISIÓN: EL ALCALDE QUIERE HABLAR CONTIGO.",
+   "meta": {
+    "x": 986,
+    "y": 610
+   }
+  },
+  {
+   "id": "s_paseo",
+   "mision": "m1",
+   "texto": "Despeja el Paseo: habla con los manifestantes.",
+   "nueva": "NUEVA MISIÓN: DESPEJA EL PASEO.",
+   "ok": "MISIÓN COMPLETADA: EL PASEO ESTÁ DESPEJADO.",
+   "meta": {
+    "x": 410,
+    "y": 770
+   }
+  },
+  {
+   "id": "s_alcalde2",
+   "mision": "m1",
+   "texto": "Vuelve con el alcalde, en la Plaza de los Leones.",
+   "meta": {
+    "x": 986,
+    "y": 610
+   }
+  },
+  {
+   "id": "s_albacara",
+   "mision": "m2",
+   "texto": "Investiga lo que ocurre en el Albacara.",
+   "nueva": "NUEVA MISIÓN: INVESTIGA LO QUE OCURRE EN EL ALBACARA.",
+   "meta": {
+    "x": 430,
+    "y": 180
+   }
+  },
+  {
+   "id": "s_loco",
+   "mision": "m2",
+   "texto": "Habla con el hombre del Albacara.",
+   "nueva": "NUEVA MISIÓN: HABLA CON EL HOMBRE DEL ALBACARA.",
+   "meta": {
+    "edificio": "albacara"
+   }
+  },
+  {
+   "id": "s_pared",
+   "mision": "m3",
+   "texto": "Encuentra el nombre escrito en una pared de Baeza. Mira el plano (M): hay 4 sitios marcados.",
+   "nueva": "NUEVA MISIÓN: ENCUENTRA EL NOMBRE ESCRITO EN UNA PARED DE BAEZA.",
+   "ok": "MISIÓN COMPLETADA: HAS ENCONTRADO EL NOMBRE.",
+   "meta": {
+    "x": 986,
+    "y": 600
+   },
+   "metas": [
+    {
+     "x": 986,
+     "y": 600,
+     "nombre": "FUENTE DE LOS LEONES"
+    },
+    {
+     "x": 692,
+     "y": 240,
+     "nombre": "CATEDRAL"
+    },
+    {
+     "x": 540,
+     "y": 508,
+     "nombre": "INSTITUTO"
+    },
+    {
+     "x": 310,
+     "y": 294,
+     "nombre": "ALBACARA"
+    }
+   ]
+  },
+  {
+   "id": "s_loco2",
+   "mision": "m3",
+   "texto": "Cuéntale al hombre del Albacara lo que has encontrado.",
+   "meta": {
+    "edificio": "albacara"
+   }
+  },
+  {
+   "id": "s_rogelio",
+   "mision": "m4",
+   "texto": "Habla con Rogelio en el IES Santísima Trinidad.",
+   "nueva": "NUEVA MISIÓN: ROGELIO CHICHARRO.",
+   "meta": {
+    "edificio": "instituto"
+   }
+  },
+  {
+   "id": "s_alquimia",
+   "mision": "m4",
+   "texto": "Ayuda a Rogelio con la demolición de mentira.",
+   "ok": "MISIÓN COMPLETADA: ROGELIO TE HA REVELADO DÓNDE ESTÁ LA LLAVE.",
+   "meta": {
+    "edificio": "instituto"
+   },
+   "variantes": [
+    {
+     "si": "tiene:polvo",
+     "texto": "Esparce la pólvora en las esquinas ({esq}/4)."
+    },
+    {
+     "si": [
+      "tiene:luna",
+      "tiene:trueno",
+      "tiene:estrella"
+     ],
+     "texto": "Mezcla los 3 sacos en el caldero."
+    },
+    {
+     "si": "ya:s_alquimia",
+     "texto": "Recoge los 3 sacos del laboratorio ({sacos}/3)."
+    }
+   ]
+  },
+  {
+   "id": "s_catedral",
+   "mision": "m5",
+   "texto": "Pide la llave al sacerdote en la Catedral.",
+   "nueva": "NUEVA MISIÓN: LA LLAVE DE LA CATEDRAL.",
+   "ok": "MISIÓN COMPLETADA: HAS CONSEGUIDO LA LLAVE.",
+   "meta": {
+    "edificio": "catedral"
+   }
+  },
+  {
+   "id": "s_puerta",
+   "mision": "m6",
+   "texto": "Abre la puerta del fondo de Villa Kunterbunt con la llave.",
+   "nueva": "NUEVA MISIÓN: LA PUERTA DE VILLA KUNTERBUNT.",
+   "ok": "CAPÍTULO 1 COMPLETADO: LA LLAVE.",
+   "okTipo": "capitulo",
+   "meta": {
+    "edificio": "casa_parque"
+   }
+  },
+  {
+   "id": "s_fin",
+   "mision": "m6",
+   "texto": "Capítulo 1 completado. El capítulo 2 llegará pronto.",
+   "meta": {
+    "edificio": "casa_parque"
+   }
+  }
+ ],
+ "objetos": {
+  "llave": {
+   "nombre": "Llave dorada",
+   "icono": "obj_llave",
+   "desc": "La llave de la puerta del fondo de Villa Kunterbunt."
+  },
+  "luna": {
+   "nombre": "Nitrato de potasio",
+   "icono": "obj_saco_blanco",
+   "desc": "Un saco del laboratorio de Rogelio. Etiqueta: nitrato de potasio."
+  },
+  "trueno": {
+   "nombre": "Carbón vegetal",
+   "icono": "obj_saco_negro",
+   "desc": "Un saco del laboratorio de Rogelio. Etiqueta: carbón vegetal."
+  },
+  "estrella": {
+   "nombre": "Azufre",
+   "icono": "obj_saco_amarillo",
+   "desc": "Un saco del laboratorio de Rogelio. Etiqueta: azufre."
+  },
+  "polvo": {
+   "nombre": "Pólvora",
+   "icono": "obj_polvo",
+   "desc": "Pólvora de Rogelio. Hay que esparcirla en las cuatro esquinas del patio."
+  }
+ },
+ "colocacion": {
+  "baeza": {
+   "quitarPuertas": [],
+   "npcs": [
+    {
+     "id": "alcalde",
+     "personaje": "alcalde",
+     "px": 985,
+     "py": 630,
+     "mirar": "down",
+     "movimiento": "girar",
+     "dialogo": "h_alcalde_antes",
+     "reglas": [
+      {
+       "si": "en:s_alcalde",
+       "dialogo": "h_alcalde_1"
+      },
+      {
+       "si": "en:s_paseo",
+       "dialogo": "h_alcalde_paseo"
+      },
+      {
+       "si": "en:s_alcalde2",
+       "dialogo": "h_alcalde_2"
+      },
+      {
+       "si": "ya:s_albacara",
+       "dialogo": "h_alcalde_despues"
+      }
+     ]
+    },
+    {
+     "id": "vigilante",
+     "personaje": "vigilante",
+     "px": 428,
+     "py": 178,
+     "mirar": "down",
+     "movimiento": "quieto",
+     "si": "ya:s_albacara",
+     "dialogo": "h_vig_3",
+     "reglas": [
+      {
+       "si": "en:s_albacara",
+       "dialogo": "h_vig_1"
+      },
+      {
+       "si": [
+        "ya:s_loco",
+        "antes:s_rogelio"
+       ],
+       "dialogo": "h_vig_2"
+      }
+     ]
+    },
+    {
+     "id": "pn1",
+     "personaje": "pn_01",
+     "px": 1060,
+     "py": 663,
+     "mirar": "left",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_1"
+    },
+    {
+     "id": "pn2",
+     "personaje": "pn_02",
+     "px": 1304,
+     "py": 389,
+     "mirar": "down",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_2"
+    },
+    {
+     "id": "pn3",
+     "personaje": "pn_03",
+     "px": 786,
+     "py": 515,
+     "mirar": "right",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_3"
+    },
+    {
+     "id": "pn4",
+     "personaje": "pn_04",
+     "px": 913,
+     "py": 350,
+     "mirar": "down",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_4"
+    },
+    {
+     "id": "pn5",
+     "personaje": "pn_05",
+     "px": 1293,
+     "py": 639,
+     "mirar": "left",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_5"
+    },
+    {
+     "id": "pn6",
+     "personaje": "pn_06",
+     "px": 328,
+     "py": 454,
+     "mirar": "right",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_6"
+    },
+    {
+     "id": "pn7",
+     "personaje": "pn_07",
+     "px": 391,
+     "py": 310,
+     "mirar": "down",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_7"
+    },
+    {
+     "id": "pn8",
+     "personaje": "pn_08",
+     "px": 822,
+     "py": 333,
+     "mirar": "left",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_8"
+    },
+    {
+     "id": "rogelio_fuera",
+     "personaje": "rogelio",
+     "px": 532,
+     "py": 528,
+     "mirar": "left",
+     "movimiento": "quieto",
+     "si": [
+      "flag:derrumbado",
+      "!flag:rogelio_huyo"
+     ]
+    }
+   ],
+   "decor": [
+    {
+     "tipo": "tren_turistico",
+     "px": 800,
+     "py": 289,
+     "solido": [
+      146,
+      10
+     ]
+    },
+    {
+     "id": "manif",
+     "tipo": "manif_grupo",
+     "px": 454,
+     "py": 742,
+     "solido": [
+      124,
+      40
+     ],
+     "si": "!flag:paseo_libre"
+    },
+    {
+     "tipo": "baeza_ruinas_parche",
+     "px": 495,
+     "py": 534,
+     "dp": -543,
+     "si": "flag:derrumbado"
+    }
+   ],
+   "puntos": [
+    {
+     "caja": {
+      "x": 958,
+      "y": 582,
+      "w": 56,
+      "h": 36
+     },
+     "texto": "Mirar más de cerca",
+     "si": "en:s_pared",
+     "juego": "pared:leones",
+     "flecha": true
+    },
+    {
+     "caja": {
+      "x": 682,
+      "y": 232,
+      "w": 20,
+      "h": 16
+     },
+     "texto": "Mirar más de cerca",
+     "si": "en:s_pared",
+     "juego": "pared:catedral",
+     "flecha": true
+    },
+    {
+     "caja": {
+      "x": 505,
+      "y": 498,
+      "w": 70,
+      "h": 20
+     },
+     "texto": "Mirar más de cerca",
+     "si": "en:s_pared",
+     "juego": "pared:instituto",
+     "flecha": true
+    },
+    {
+     "caja": {
+      "x": 280,
+      "y": 286,
+      "w": 60,
+      "h": 16
+     },
+     "texto": "Mirar más de cerca",
+     "si": "en:s_pared",
+     "juego": "pared:albacara",
+     "flecha": true
+    },
+    {
+     "caja": {
+      "x": 727,
+      "y": 270,
+      "w": 146,
+      "h": 26
+     },
+     "texto": "Mirar",
+     "dialogo": "h_tren"
+    },
+    {
+     "_manif": 1,
+     "caja": {
+      "x": 390,
+      "y": 673,
+      "w": 16,
+      "h": 29
+     },
+     "texto": "Hablar",
+     "si": "!flag:paseo_libre",
+     "dialogo": "h_gato_1"
+    },
+    {
+     "_manif": 1,
+     "caja": {
+      "x": 414,
+      "y": 668,
+      "w": 15,
+      "h": 31
+     },
+     "texto": "Hablar",
+     "si": "!flag:paseo_libre",
+     "dialogo": "h_gato_2"
+    },
+    {
+     "_manif": 1,
+     "caja": {
+      "x": 444,
+      "y": 662,
+      "w": 19,
+      "h": 24
+     },
+     "texto": "Hablar",
+     "si": [
+      "en:s_paseo",
+      "!flag:paseo_libre"
+     ],
+     "dialogo": "h_manif_1"
+    },
+    {
+     "_manif": 1,
+     "caja": {
+      "x": 444,
+      "y": 662,
+      "w": 19,
+      "h": 24
+     },
+     "texto": "Hablar",
+     "si": [
+      "!en:s_paseo",
+      "!flag:paseo_libre"
+     ],
+     "dialogo": "h_manif_resto"
+    },
+    {
+     "_manif": 1,
+     "caja": {
+      "x": 478,
+      "y": 670,
+      "w": 18,
+      "h": 30
+     },
+     "texto": "Hablar",
+     "si": "!flag:paseo_libre",
+     "dialogo": "h_gato_3"
+    },
+    {
+     "_manif": 1,
+     "caja": {
+      "x": 500,
+      "y": 687,
+      "w": 14,
+      "h": 15
+     },
+     "texto": "Hablar",
+     "si": "!flag:paseo_libre",
+     "dialogo": "h_gato_4"
+    },
+    {
+     "_manif": 1,
+     "caja": {
+      "x": 401,
+      "y": 697,
+      "w": 16,
+      "h": 32
+     },
+     "texto": "Hablar",
+     "si": "!flag:paseo_libre",
+     "dialogo": "h_gato_5"
+    },
+    {
+     "_manif": 1,
+     "caja": {
+      "x": 456,
+      "y": 708,
+      "w": 15,
+      "h": 31
+     },
+     "texto": "Hablar",
+     "si": "!flag:paseo_libre",
+     "dialogo": "h_gato_6"
+    },
+    {
+     "_manif": 1,
+     "caja": {
+      "x": 488,
+      "y": 703,
+      "w": 15,
+      "h": 32
+     },
+     "texto": "Hablar",
+     "si": "!flag:paseo_libre",
+     "dialogo": "h_gato_7"
+    },
+    {
+     "caja": {
+      "x": 496,
+      "y": 478,
+      "w": 44,
+      "h": 34
+     },
+     "texto": "Mirar",
+     "si": "flag:derrumbado",
+     "dialogo": "h_ruinas"
+    }
+   ],
+   "puertas": [
+    {
+     "caja": {
+      "x": 402,
+      "y": 174,
+      "w": 10,
+      "h": 16
+     },
+     "destino": "albacara",
+     "dx": 20,
+     "dy": 8,
+     "mirar": "left",
+     "texto": "Entrar en el Albacara",
+     "si": "flag:vigilante_ok",
+     "cerrada": "casa_cerrada",
+     "reglas": [
+      {
+       "si": "ya:s_albacara",
+       "dialogo": "h_vig_bloquea"
+      }
+     ]
+    }
+   ]
+  },
+  "albacara": {
+   "npcs": [
+    {
+     "id": "loco",
+     "personaje": "loco",
+     "px": 210,
+     "py": 102,
+     "mirar": "right",
+     "movimiento": "girar",
+     "dialogo": "h_loco_3",
+     "reglas": [
+      {
+       "si": "en:s_loco",
+       "dialogo": "h_loco_1"
+      },
+      {
+       "si": "en:s_pared",
+       "dialogo": "h_loco_pared"
+      },
+      {
+       "si": "en:s_loco2",
+       "dialogo": "h_loco_2"
+      }
+     ]
+    },
+    {
+     "id": "chica1",
+     "personaje": "chica_a",
+     "px": 232,
+     "py": 96,
+     "mirar": "left",
+     "movimiento": "quieto",
+     "dialogo": "h_chica_a"
+    },
+    {
+     "id": "chica2",
+     "personaje": "chica_b",
+     "px": 246,
+     "py": 108,
+     "mirar": "left",
+     "movimiento": "quieto",
+     "dialogo": "h_chica_b"
+    },
+    {
+     "id": "chica3",
+     "personaje": "chica_c",
+     "px": 212,
+     "py": 86,
+     "mirar": "right",
+     "movimiento": "quieto",
+     "dialogo": "h_chica_c"
+    },
+    {
+     "id": "chica4",
+     "personaje": "chica_d",
+     "px": 236,
+     "py": 126,
+     "mirar": "up",
+     "movimiento": "quieto",
+     "dialogo": "h_chica_d"
+    }
+   ]
+  },
+  "instituto": {
+   "npcs": [
+    {
+     "id": "rogelio",
+     "personaje": "rogelio",
+     "px": 300,
+     "py": 256,
+     "mirar": "down",
+     "movimiento": "girar",
+     "dialogo": "h_rog_fin",
+     "reglas": [
+      {
+       "si": "en:s_rogelio",
+       "dialogo": "h_rog_1"
+      },
+      {
+       "si": [
+        "en:s_alquimia",
+        "tiene:polvo"
+       ],
+       "dialogo": "h_rog_pide2"
+      },
+      {
+       "si": "en:s_alquimia",
+       "dialogo": "h_rog_pide"
+      }
+     ],
+     "si": "ya:s_rogelio"
+    },
+    {
+     "id": "pn9",
+     "personaje": "pn_09",
+     "px": 265,
+     "py": 368,
+     "mirar": "up",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_9"
+    },
+    {
+     "id": "pn10",
+     "personaje": "pn_10",
+     "px": 478,
+     "py": 339,
+     "mirar": "left",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_10"
+    }
+   ],
+   "puntos": [
+    {
+     "caja": {
+      "x": 126,
+      "y": 236,
+      "w": 28,
+      "h": 22
+     },
+     "texto": "Esparcir la pólvora",
+     "si": [
+      "tiene:polvo"
+     ],
+     "no": "flag:esq1",
+     "juego": "esquina:esq1",
+     "flecha": true
+    },
+    {
+     "caja": {
+      "x": 442,
+      "y": 236,
+      "w": 28,
+      "h": 22
+     },
+     "texto": "Esparcir la pólvora",
+     "si": [
+      "tiene:polvo"
+     ],
+     "no": "flag:esq2",
+     "juego": "esquina:esq2",
+     "flecha": true
+    },
+    {
+     "caja": {
+      "x": 116,
+      "y": 362,
+      "w": 28,
+      "h": 22
+     },
+     "texto": "Esparcir la pólvora",
+     "si": [
+      "tiene:polvo"
+     ],
+     "no": "flag:esq3",
+     "juego": "esquina:esq3",
+     "flecha": true
+    },
+    {
+     "caja": {
+      "x": 456,
+      "y": 362,
+      "w": 28,
+      "h": 22
+     },
+     "texto": "Esparcir la pólvora",
+     "si": [
+      "tiene:polvo"
+     ],
+     "no": "flag:esq4",
+     "juego": "esquina:esq4",
+     "flecha": true
+    }
+   ],
+   "puertas": [
+    {
+     "caja": {
+      "x": 290,
+      "y": 178,
+      "w": 34,
+      "h": 34
+     },
+     "destino": "laboratorio",
+     "dx": 12,
+     "dy": 13,
+     "mirar": "up",
+     "texto": "Entrar al laboratorio",
+     "si": "ya:s_alquimia",
+     "cerrada": "h_lab_cerrado"
+    }
+   ],
+   "fondos": [
+    {
+     "si": [
+      "tresEsquinas",
+      "antes:s_catedral"
+     ],
+     "fondo": "instituto_interior_polvora"
+    }
+   ]
+  },
+  "catedral": {
+   "npcs": [
+    {
+     "id": "sacerdote",
+     "personaje": "sacerdote",
+     "px": 168,
+     "py": 240,
+     "mirar": "down",
+     "movimiento": "quieto",
+     "dialogo": "h_sac_antes",
+     "reglas": [
+      {
+       "si": "en:s_catedral",
+       "dialogo": "h_sac_1"
+      },
+      {
+       "si": "ya:s_puerta",
+       "dialogo": "h_sac_2"
+      }
+     ]
+    }
+   ]
+  },
+  "casa_parque": {
+   "puntos": [
+    {
+     "caja": {
+      "x": 202,
+      "y": 92,
+      "w": 28,
+      "h": 48
+     },
+     "texto": "Utilizar llave",
+     "si": [
+      "en:s_puerta",
+      "tiene:llave"
+     ],
+     "juego": "portal"
+    },
+    {
+     "caja": {
+      "x": 202,
+      "y": 92,
+      "w": 28,
+      "h": 48
+     },
+     "texto": "Mirar",
+     "si": "en:s_puerta",
+     "no": "tiene:llave",
+     "dialogo": "h_puerta_sin"
+    },
+    {
+     "caja": {
+      "x": 202,
+      "y": 92,
+      "w": 28,
+      "h": 48
+     },
+     "texto": "Entrar",
+     "si": "en:s_fin",
+     "dialogo": "h_puerta_fin"
+    }
+   ],
+   "fondos": [
+    {
+     "si": "flag:puerta_abierta",
+     "fondo": "casa_parque_abierta"
+    }
+   ],
+   "npcs": [
+    {
+     "id": "pn13",
+     "personaje": "pn_13",
+     "px": 255,
+     "py": 236,
+     "mirar": "left",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_13"
+    },
+    {
+     "id": "pn14",
+     "personaje": "pn_14",
+     "px": 216,
+     "py": 185,
+     "mirar": "down",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_14"
+    },
+    {
+     "id": "pn15",
+     "personaje": "pn_15",
+     "px": 189,
+     "py": 222,
+     "mirar": "right",
+     "movimiento": "quieto",
+     "si": "antes:s_puerta",
+     "dialogo": "h_pn_15"
+    }
+   ]
+  },
+  "laboratorio": {
+   "decor": [
+    {
+     "tipo": "obj_saco_blanco",
+     "px": 38,
+     "py": 190,
+     "si": "en:s_alquimia",
+     "no": [
+      "tiene:luna",
+      "tiene:polvo"
+     ],
+     "escala": 0.7
+    },
+    {
+     "tipo": "obj_saco_negro",
+     "px": 205,
+     "py": 190,
+     "si": "en:s_alquimia",
+     "no": [
+      "tiene:trueno",
+      "tiene:polvo"
+     ],
+     "escala": 0.7
+    },
+    {
+     "tipo": "obj_saco_amarillo",
+     "px": 365,
+     "py": 150,
+     "si": "en:s_alquimia",
+     "no": [
+      "tiene:estrella",
+      "tiene:polvo"
+     ],
+     "escala": 0.7
+    },
+    {
+     "tipo": "obj_caldero_peq",
+     "px": 150,
+     "py": 84,
+     "si": "ya:s_alquimia"
+    }
+   ],
+   "puntos": [
+    {
+     "caja": {
+      "x": 25,
+      "y": 176,
+      "w": 26,
+      "h": 18
+     },
+     "texto": "Recoger nitrato de potasio",
+     "si": "en:s_alquimia",
+     "no": [
+      "tiene:luna",
+      "tiene:polvo"
+     ],
+     "accion": "dar:luna"
+    },
+    {
+     "caja": {
+      "x": 192,
+      "y": 176,
+      "w": 26,
+      "h": 18
+     },
+     "texto": "Recoger carbón vegetal",
+     "si": "en:s_alquimia",
+     "no": [
+      "tiene:trueno",
+      "tiene:polvo"
+     ],
+     "accion": "dar:trueno"
+    },
+    {
+     "caja": {
+      "x": 352,
+      "y": 136,
+      "w": 26,
+      "h": 18
+     },
+     "texto": "Recoger azufre",
+     "si": "en:s_alquimia",
+     "no": [
+      "tiene:estrella",
+      "tiene:polvo"
+     ],
+     "accion": "dar:estrella"
+    },
+    {
+     "caja": {
+      "x": 134,
+      "y": 68,
+      "w": 32,
+      "h": 20
+     },
+     "texto": "Usar el caldero",
+     "si": "en:s_alquimia",
+     "no": "tiene:polvo",
+     "juego": "alquimia"
+    }
+   ]
+  }
+ },
+ "fotogramas": {
+  "tren": {
+   "imagen": "cap_tren",
+   "texto": "Tren turístico de Baeza"
+  }
+ },
+ "ajustes": {
+  "explosionNegroMs": 3600
+ },
+ "adelanto": []
+}

@@ -1,0 +1,310 @@
+{
+ "_ayuda": "Cada conversación es una lista de líneas. Opcional en una línea: 'opciones': [{'texto':'...','ir':'otra_conversacion'}] y 'evento': 'nombre_a_recordar'. {protagonista} se sustituye por su nombre.",
+ "intro": [
+  {
+   "texto": "(TODO POR PERSONALIZAR) Un nuevo día en Baeza..."
+  },
+  {
+   "texto": "Muévete con AWSD o las flechitas. Mantén Shift para correr.",
+   "textoMovil": "Muévete con el joystick. Toca el botón de la zapatilla para correr, y tócalo otra vez para andar."
+  },
+  {
+   "texto": "Pulsa Intro para hablar, leer carteles, abrir puertas y pasar los diálogos. Escape abre el menú.",
+   "textoMovil": "Pulsa A para hablar, leer carteles, abrir puertas y pasar los diálogos. MENÚ pausa el juego."
+  }
+ ],
+ "libros": [
+  {
+   "nombre": "{protagonista}",
+   "texto": "Mi estantería. (TODO POR PERSONALIZAR: sus libros)"
+  }
+ ],
+ "cama": [
+  {
+   "nombre": "{protagonista}",
+   "texto": "Ahora no es momento de dormir."
+  }
+ ],
+ "fuente": [
+  {
+   "texto": "El agua suena tranquila."
+  }
+ ],
+ "casa_cerrada": [
+  {
+   "texto": "Está cerrada con llave."
+  }
+ ],
+ "ayuntamiento": [
+  {
+   "texto": "Ayuntamiento de Baeza. Su fachada plateresca, llena de balcones y escudos, fue antes cárcel y casa de justicia."
+  }
+ ],
+ "universidad": [
+  {
+   "texto": "Antigua Universidad de Baeza. Aquí se conserva el aula donde Antonio Machado dio clases."
+  }
+ ],
+ "seminario": [
+  {
+   "texto": "Seminario de San Felipe Neri. En la piedra todavía se ven los vítores pintados en rojo."
+  }
+ ],
+ "jabalquinto": [
+  {
+   "texto": "Palacio de Jabalquinto. Una fachada gótica cubierta de puntas de diamante."
+  }
+ ],
+ "catedral": [
+  {
+   "texto": "Catedral de la Natividad de Nuestra Señora. La piedra dorada brilla con el sol."
+  }
+ ],
+ "santamaria": [
+  {
+   "texto": "Fuente de Santa María, con forma de arco de triunfo."
+  }
+ ],
+ "cartel_santamaria": [
+  {
+   "texto": "Plaza de Santa María."
+  }
+ ],
+ "populo": [
+  {
+   "texto": "Casa del Pópulo, en la plaza del mismo nombre."
+  }
+ ],
+ "puerta_jaen": [
+  {
+   "texto": "Puerta de Jaén y Arco de Villalar, recuerdo de la antigua muralla."
+  }
+ ],
+ "leones": [
+  {
+   "texto": "Fuente de los Leones. Según la tradición, la figura de la columna es Imilce, princesa de Cástulo y esposa de Aníbal."
+  }
+ ],
+ "torre": [
+  {
+   "texto": "Torre de los Aliatares y su reloj, vigilando la plaza."
+  }
+ ],
+ "machado": [
+  {
+   "texto": "Antonio Machado lee sentado en su banco. Dan ganas de hacerle compañía."
+  }
+ ],
+ "mirador": [
+  {
+   "texto": "Paseo de las Murallas. Al otro lado, un mar de olivos."
+  }
+ ],
+ "altar": [
+  {
+   "texto": "La luz de las velas llena la catedral de calma."
+  }
+ ],
+ "monumento": [
+  {
+   "texto": "Un gran monumento en medio del Paseo."
+  }
+ ],
+ "kiosco": [
+  {
+   "texto": "Un templete donde antes sonaba la música."
+  }
+ ],
+ "infantil": [
+  {
+   "texto": "El parque infantil. No veas la de moros que hay."
+  }
+ ],
+ "toros": [
+  {
+   "texto": "La plaza de toros. Hoy no hay función."
+  }
+ ],
+ "cama_marta": [
+  {
+   "nombre": "{protagonista}",
+   "texto": "Tu cama, siempre tan cómoda. Hoy no hay tiempo de echarse otra siesta."
+  }
+ ],
+ "armario": [
+  {
+   "nombre": "{protagonista}",
+   "texto": "Ropa, más ropa y algún recuerdo escondido al fondo."
+  }
+ ],
+ "escritorio": [
+  {
+   "nombre": "{protagonista}",
+   "texto": "Tu escritorio, con apuntes por todas partes."
+  }
+ ],
+ "nevera": [
+  {
+   "nombre": "{protagonista}",
+   "texto": "Hay de todo menos lo que te apetece."
+  }
+ ],
+ "cocina": [
+  {
+   "texto": "Aquí se cocinan los mejores domingos."
+  }
+ ],
+ "mesa_marta": [
+  {
+   "texto": "La mesa donde se desayuna sin prisa."
+  }
+ ],
+ "tele": [
+  {
+   "texto": "Está apagada. Ahora mismo hay cosas mejores que hacer."
+  }
+ ],
+ "sofa": [
+  {
+   "nombre": "{protagonista}",
+   "texto": "El sofá te llama, pero Baeza te espera."
+  }
+ ],
+ "libros_parque": [
+  {
+   "texto": "Libros muy antiguos con olor a tiempo. Algunos tienen anotaciones a lápiz."
+  }
+ ],
+ "escritorio_parque": [
+  {
+   "texto": "Un escritorio con una pluma y un tintero que parecen de otra época."
+  }
+ ],
+ "chimenea": [
+  {
+   "texto": "Un fuego crepita despacio y calienta toda la sala."
+  }
+ ],
+ "cuadro_parque": [
+  {
+   "texto": "Un cuadro de Baeza hace muchísimos años."
+  }
+ ],
+ "sofa_parque": [
+  {
+   "texto": "Un sillón mullido junto al fuego."
+  }
+ ],
+ "mesa_parque": [
+  {
+   "texto": "Una mesita con una taza de té todavía caliente."
+  }
+ ],
+ "cuidadora": [
+  {
+   "nombre": "Cuidadora",
+   "texto": "Bienvenida a la casa del parque. Puedes curiosear todo lo que quieras."
+  }
+ ],
+ "fuente_parque": [
+  {
+   "texto": "La fuente del parque suena suave entre los árboles."
+  }
+ ],
+ "templete": [
+  {
+   "texto": "El templete del parque. Aquí suena música en las fiestas."
+  }
+ ],
+ "pizarra": [
+  {
+   "texto": "En la pizarra aún quedan restos de la última clase."
+  }
+ ],
+ "pupitre": [
+  {
+   "texto": "Un pupitre con iniciales grabadas por generaciones de alumnos."
+  }
+ ],
+ "biblioteca": [
+  {
+   "texto": "La biblioteca del instituto, llena de libros de lengua y de historia."
+  }
+ ],
+ "mesa_biblioteca": [
+  {
+   "texto": "Mesa de estudio. Se respira silencio."
+  }
+ ],
+ "taquilla": [
+  {
+   "texto": "Las taquillas de los alumnos, cerradas con candado."
+  }
+ ],
+ "secretaria": [
+  {
+   "texto": "Secretaría: papeles, sellos y una grapadora sospechosamente popular."
+  }
+ ],
+ "archivo": [
+  {
+   "texto": "Archivo con expedientes de muchos años."
+  }
+ ],
+ "sala_profes": [
+  {
+   "texto": "La sala de profesores huele a café recién hecho."
+  }
+ ],
+ "fuente_instituto": [
+  {
+   "texto": "La fuente del patio del instituto."
+  }
+ ],
+ "puerta_padres": [
+  {
+   "texto": "Mi padre está durmiendo, no debería molestar..."
+  }
+ ],
+ "subida_hermanas": [
+  {
+   "texto": "Está demasiado desordenado... mejor no subo."
+  }
+ ],
+ "bajada_calle": [
+  {
+   "texto": "¿Bajar escaleras?",
+   "opciones": [
+    {
+     "texto": "Sí",
+     "ir": "bajar_si"
+    },
+    {
+     "texto": "No",
+     "ir": "bajar_no"
+    }
+   ]
+  }
+ ],
+ "bajar_si": [
+  {
+   "texto": "Bajas las escaleras...",
+   "evento": "ir:calle"
+  }
+ ],
+ "bajar_no": [
+  {
+   "texto": "Mejor me quedo un rato más."
+  }
+ ],
+ "instituto_puerta": [
+  {
+   "texto": "Es la puerta de los despachos. Está cerrada."
+  }
+ ],
+ "kunterbunt_puerta": [
+  {
+   "texto": "Por su seguridad, no pasar."
+  }
+ ]
+}

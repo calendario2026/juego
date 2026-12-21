@@ -1,0 +1,460 @@
+{
+ "_ayuda": "EDITABLE. 'sprite' es el nombre de un PNG de src/assets/personajes (hoja de 4x4 fotogramas de 48x64, escala 0.5). 'retrato' = retrato_<nombre>.png de src/assets/retratos. 'velocidad' en píxeles por segundo.",
+ "protagonista": {
+  "nombre": "Marta",
+  "sprite": "protagonista",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "velocidad": 70,
+  "velocidadCorriendo": 125,
+  "retrato": "marta",
+  "color": "#a8395a"
+ },
+ "vecina": {
+  "nombre": "Vecina",
+  "sprite": "npc_06",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5
+ },
+ "vecino": {
+  "nombre": "Vecino",
+  "sprite": "npc_21",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5
+ },
+ "guia": {
+  "nombre": "Guía",
+  "sprite": "npc_17",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5
+ },
+ "estudiante": {
+  "nombre": "Estudiante",
+  "sprite": "npc_30",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5
+ },
+ "alcalde": {
+  "nombre": "Alcalde",
+  "sprite": "alcalde",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#2b3a5c",
+  "retrato": "alcalde",
+  "principal": true
+ },
+ "manifestante_lider": {
+  "nombre": "Manifestante",
+  "sprite": "manif_lider",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#3d8f58",
+  "retrato": "manif_lider",
+  "principal": true
+ },
+ "manifestante_lider_sin": {
+  "nombre": "Manifestante",
+  "sprite": "manif_lider",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#3d8f58",
+  "retrato": "manif_lider"
+ },
+ "manifestante_a": {
+  "nombre": "Manifestante",
+  "sprite": "manif_a",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#d17a2a",
+  "retrato": "manif_a"
+ },
+ "manifestante_b": {
+  "nombre": "Manifestante",
+  "sprite": "manif_b",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#8a4aa8",
+  "retrato": "manif_b"
+ },
+ "manifestante_c": {
+  "nombre": "Manifestante",
+  "sprite": "manif_c",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#c04a6a",
+  "retrato": "manif_c"
+ },
+ "vigilante": {
+  "nombre": "Vigilante",
+  "sprite": "portero",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#3a3f4a",
+  "retrato": "portero",
+  "principal": true
+ },
+ "loco": {
+  "nombre": "Hombre del Albacara",
+  "sprite": "loco",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#8a7a4a",
+  "retrato": "loco",
+  "principal": true
+ },
+ "chica_a": {
+  "nombre": "Chica",
+  "sprite": "chica_alb_1",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#d9608f",
+  "retrato": "chica_alb_1"
+ },
+ "chica_b": {
+  "nombre": "Chica",
+  "sprite": "chica_alb_2",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#3a9ab8",
+  "retrato": "chica_alb_2"
+ },
+ "rogelio": {
+  "nombre": "Rogelio",
+  "sprite": "rogelio",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#b0802a",
+  "retrato": "rogelio",
+  "principal": true
+ },
+ "sacerdote": {
+  "nombre": "Sacerdote",
+  "sprite": "sacerdote",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#4a4a56",
+  "retrato": "sacerdote",
+  "principal": true
+ },
+ "vecino2": {
+  "nombre": "Vecino",
+  "sprite": "npc_03",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5
+ },
+ "vecina2": {
+  "nombre": "Vecina",
+  "sprite": "npc_16",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5
+ },
+ "vecina3": {
+  "nombre": "Vecina",
+  "sprite": "npc_02",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5
+ },
+ "profesor": {
+  "nombre": "Profesor",
+  "sprite": "npc_11",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5
+ },
+ "estudiante2": {
+  "nombre": "Estudiante",
+  "sprite": "npc_18",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5
+ },
+ "conserje": {
+  "nombre": "Conserje",
+  "sprite": "npc_13",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5
+ },
+ "camarera": {
+  "nombre": "Camarera",
+  "sprite": "npc_28",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5
+ },
+ "sacristana": {
+  "nombre": "Sacristana",
+  "sprite": "npc_19",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5
+ },
+ "pn_01": {
+  "nombre": "Vecino",
+  "sprite": "npc_01",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#4a7ab0",
+  "retrato": "npc_01"
+ },
+ "pn_02": {
+  "nombre": "Vecina",
+  "sprite": "npc_04",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#5a9a5a",
+  "retrato": "npc_04"
+ },
+ "pn_03": {
+  "nombre": "Vecino",
+  "sprite": "npc_05",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#b0804a",
+  "retrato": "npc_05"
+ },
+ "pn_04": {
+  "nombre": "Vecina",
+  "sprite": "npc_07",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#8a4aa8",
+  "retrato": "npc_07"
+ },
+ "pn_05": {
+  "nombre": "Vecino",
+  "sprite": "npc_08",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#b0454a",
+  "retrato": "npc_08"
+ },
+ "pn_06": {
+  "nombre": "Vecina",
+  "sprite": "npc_09",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#d9608f",
+  "retrato": "npc_09"
+ },
+ "pn_07": {
+  "nombre": "Vecino",
+  "sprite": "npc_10",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#4a7ab0",
+  "retrato": "npc_10"
+ },
+ "pn_08": {
+  "nombre": "Vecina",
+  "sprite": "npc_12",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#5a9a5a",
+  "retrato": "npc_12"
+ },
+ "pn_09": {
+  "nombre": "Vecino",
+  "sprite": "npc_14",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#b0804a",
+  "retrato": "npc_14"
+ },
+ "pn_10": {
+  "nombre": "Vecina",
+  "sprite": "npc_15",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#8a4aa8",
+  "retrato": "npc_15"
+ },
+ "pn_11": {
+  "nombre": "Vecino",
+  "sprite": "npc_22",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#b0454a",
+  "retrato": "npc_22"
+ },
+ "pn_12": {
+  "nombre": "Vecina",
+  "sprite": "npc_23",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#d9608f",
+  "retrato": "npc_23"
+ },
+ "pn_13": {
+  "nombre": "Vecino",
+  "sprite": "npc_24",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#4a7ab0",
+  "retrato": "npc_24"
+ },
+ "pn_14": {
+  "nombre": "Vecina",
+  "sprite": "npc_26",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#5a9a5a",
+  "retrato": "npc_26"
+ },
+ "pn_15": {
+  "nombre": "Vecino",
+  "sprite": "npc_27",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#b0804a",
+  "retrato": "npc_27"
+ },
+ "pn_16": {
+  "nombre": "Vecina",
+  "sprite": "npc_29",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#8a4aa8",
+  "retrato": "npc_29"
+ },
+ "chica_c": {
+  "nombre": "Chica",
+  "sprite": "chica_alb_3",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#8a4aa8",
+  "retrato": "chica_alb_3"
+ },
+ "chica_d": {
+  "nombre": "Chica",
+  "sprite": "chica_alb_4",
+  "fotograma": [
+   48,
+   64
+  ],
+  "escala": 0.5,
+  "color": "#b0454a",
+  "retrato": "chica_alb_4"
+ }
+}

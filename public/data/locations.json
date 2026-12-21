@@ -1,0 +1,18 @@
+{
+ "_ayuda": "EDITABLE. Punto de inicio y lista de mapas.",
+ "inicio": {
+  "mapa": "casa_marta",
+  "x": 12,
+  "y": 10,
+  "mirar": "down"
+ },
+ "mapas": [
+  "casa_marta",
+  "casa_parque",
+  "baeza",
+  "catedral",
+  "instituto",
+  "albacara",
+  "laboratorio"
+ ]
+}
