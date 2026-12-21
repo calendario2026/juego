@@ -63,7 +63,7 @@ class MusicaWeb {
     const t=Math.max(0,sonidos.ctx.currentTime-this.inicio);
     return this.fuente.loop ? t%this.duracion : Math.min(t,this.duracion);
   }
-  ruta(k){return 'sonidos/'+k+'.mp3'+(k==='julio'?'?v=4':'');}
+  ruta(k){return (window.__AUDIO__ ?? 'sonidos/')+k+'.mp3'+(k==='julio'?'?v=4':'');}
   precargar(k){
     if(!this.archivos.has(k)) {
       if(this.archivos.size>=4) this.archivos.delete(this.archivos.keys().next().value);
