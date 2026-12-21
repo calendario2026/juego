@@ -1,0 +1,3 @@
+Aquí van tus archivos de sonido (.mp3 u .ogg).
+Después abre data/sonidos.json y escribe la ruta, por ejemplo: "llave": "sonidos/llave.mp3".
+Ver COMO_EDITAR.md.
