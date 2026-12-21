@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Marta Cruz Adventures</title>
+</head>
+<body class="presentacion">
+<div id="portada">
+  <div id="paisaje"><canvas id="mapaInicio"></canvas></div>
+  <canvas id="adricece" aria-label="Adricece"></canvas>
+  <canvas id="marcaJuego" aria-label="Marta Cruz Adventures"></canvas>
+  <button id="activarIntro" hidden>Toca o pulsa Intro para empezar</button>
+</div>
+<div id="cortina" hidden></div>
+<div id="controles">
+  <div id="cruceta" aria-label="Cruceta de dirección"><svg viewBox="0 0 100 100" aria-hidden="true">
+    <path class="base" d="M33 3h34v30h30v34h-30v30h-34v-30h-30v-34h30z"/>
+    <path class="brazo u" d="M36 6h28v27h-28z"/><path class="brazo d" d="M36 67h28v27h-28z"/><path class="brazo l" d="M6 36h27v28h-27z"/><path class="brazo r" d="M67 36h27v28h-27z"/>
+    <path class="fl" d="M50 12l9 12h-18zM50 88l9-12h-18zM12 50l12-9v18zM88 50l-12-9v18z"/>
+  </svg></div>
+  <button id="bA" data-accion="a">A</button>
+  <button id="bB" data-accion="b">B</button>
+  <button id="bR" data-correr aria-label="Correr" aria-pressed="false"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h7M2 12h5M1 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 4h6l3 6 7 3c3 1 3 3 3 5H11z" fill="currentColor"/><path d="M11 20h20" stroke="currentColor" stroke-width="2"/></svg></button>
+  <button id="bM" data-accion="menu">MENÚ</button>
+  <button id="bP" data-accion="mapa">MAPA</button>
+</div>
+<div id="marco">
+  <div id="juego"></div>
+  <div id="hud"><div id="lugar"></div><div id="objetivo" hidden></div></div>
+  <div id="aviso" hidden></div>
+  <div id="correr" class="panel"><svg viewBox="0 0 32 24" aria-hidden="true"><path d="M1 7h7M2 12h5M1 17h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 4h6l3 6 7 3c3 1 3 3 3 5H11z" fill="currentColor"/><path d="M11 20h20" stroke="currentColor" stroke-width="2"/></svg><span>Shift · correr</span></div>
+  <div id="escena" hidden></div>
+  <div id="negro"></div>
+  <div id="banner" hidden></div>
+  <div id="mini" hidden></div>
+  <div id="dialogo" class="panel" hidden><div class="retrato" hidden><img alt=""></div><div class="cuerpo"><div class="nombre"></div><div class="texto"></div><div class="opciones"></div></div></div>
+</div>
+<div id="menu" hidden><div class="panel"><h1></h1><p></p><div class="lista"></div></div></div>
+<div id="plano" hidden><div class="panel"><h1>Mapa de Baeza</h1><canvas></canvas><p class="donde"></p><p class="meta"></p><small>Toca la pantalla o pulsa M / Esc para cerrar</small></div></div>
+<div id="panel2" hidden><div class="panel"><h1></h1><div class="cuerpo"></div><small>Pulsa J / I, Intro, B o toca para cerrar</small></div></div>
+<div id="girar">↻ Gira el teléfono para jugar en horizontal</div>
+<div id="error" hidden></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
