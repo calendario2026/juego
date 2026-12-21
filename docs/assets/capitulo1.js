@@ -2781,42 +2781,12 @@ class GameScene extends Phaser.Scene {
     this.menuTitulo();
     window.__juego = this; // usado por las pruebas automáticas
   }
-  prepararNombres() {
-    // Se guarda el reparto, no se vuelve a sortear al cambiar de mapa.
-    const nombres=this.estado.nombresNPC ??= {};
-    const cambios=new Map([
-      ['Mateo','Antoñita'],['Andrea','Maricarmen'],['Alejandra','Julia'],
-      ['Ana','Carlos'],['Rubén','Natalia'],['Sara','Gonzalo'],
-      ['Fernando','Anacleto'],['Gonzalo','P. Cabrera'],['José','Pepe'],
-      ['Paula','Patricia'],['Pablo','Blas']
-    ]);
-    const sustituir=n=>cambios.get(n)??n;
-    // Migrar una sola vez, para que el nuevo Gonzalo conserve su nombre.
-    if(!this.estado.nombresActualizados){
-      for(const id of Object.keys(nombres))nombres[id]=sustituir(nombres[id]);
-      this.estado.nombresActualizados=true;
-    }
-    const usados=new Set(Object.values(nombres));
-    const repartir=(ids,lista)=>{
-      const libres=[...new Set(lista.split(' ').map(sustituir))].filter(n=>!usados.has(n));
-      for(const id of ids.split(' ')){
-        if(nombres[id])continue;
-        const i=Math.floor(Math.random()*libres.length);
-        nombres[id]=libres.splice(i,1)[0];
-        usados.add(nombres[id]);
-      }
+    prepararNombres() {
+    this.estado.nombresNPC = {
+      pn_03: 'Guiri',
+      pn_08: 'Guiri'
     };
-    repartir('vecino vecino2 guia estudiante estudiante2 profesor conserje pn_01 pn_05 pn_07 pn_09 pn_11 pn_13 pn_15 manifestante_a manifestante_lider alcalde vigilante sacerdote loco h_gato_6',
-      'Paco Antonio Rafa Dani Marcos José Manuel Juan Andrés Jesús Óscar Sergio Mateo Miguel Ignacio Luis Tomás Álvaro Diego Víctor Javier Emilio Rubén Ángel Fernando Pablo Nicolás Joaquín Jaime Francisco Gonzalo Carlos Pepe');
-    repartir('vecina vecina2 vecina3 camarera sacristana pn_02 pn_04 pn_06 pn_10 pn_12 pn_14 pn_16 chica_a chica_b chica_c chica_d manifestante_b manifestante_c h_gato_4 h_gato_5 h_gato_7',
-      'Alba Ana Irene Sofía Carolina Laura Elena Isabel Inés María Paula Carmen Lola Clara Noelia Rosa Sara Nerea Rocío Marina Julia Anaís Eva Esther Andrea Celia Nuria Aitana Alejandra Patricia Alicia');
-    // Los siete manifestantes reutilizan tres retratos.
-    for(const id of ['h_gato_4','h_gato_5','h_gato_6','h_gato_7']){
-      const linea=this.datos.dialogues[id]?.[0];
-      if(linea)linea.nombre=nombres[id];
-    }
-    nombres.pn_03=nombres.pn_08='Guiri';
-    nombres.manifestante_lider_sin=nombres.manifestante_lider;
+    delete this.estado.nombresActualizados;
   }
   nuevoEstado() {
     this.empezarViaje=false; const i = this.datos.locations.inicio; this.estado = { mapa: i.mapa, x: i.x * T + 8, y: i.y * T + 14, mirar: i.mirar, eventos: {}, objetivo: this.datos.objetivos.inicial }; this.historia.preparar(this.estado); this.prepararNombres(); }
